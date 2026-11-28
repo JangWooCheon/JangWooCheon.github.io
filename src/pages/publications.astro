@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PubItem from '../components/PubItem.astro';
+import { getProfile, getPublications, pubTypeLabels, pubTypes, pubUnit } from '../lib/data';
+
+const [profile, pubs] = await Promise.all([getProfile(), getPublications()]);
+// 학술지 → 국제학술대회 → 국내학술대회 → 학술 발표(초록) 순으로 묶음 (각 묶음 안에서는 최신순)
+const groups = pubTypes
+  .map((type) => ({ type, label: pubTypeLabels[type], items: pubs.filter((p) => p.type === type) }))
+  .filter((g) => g.items.length > 0);
+const filters = [{ key: 'all', label: '전체', n: pubs.length }, ...groups.map((g) => ({ key: g.type, label: g.label, n: g.items.length }))];
+const summary = groups.map((g) => `${g.label} ${g.items.length}${pubUnit(g.type)}`).join(' · ');
+---
+
+<BaseLayout title="논문" description={`${summary} — 논문 목록`}>
+  <h1 class="page-title">논문</h1>
+  <p class="page-lead">{summary}</p>
+
+  <input
+    type="search"
+    id="pubSearch"
+    class="search-input"
+    placeholder="제목, 저자, 학술지명, 키워드로 검색 (예: Mamba, 산불, 지오레퍼런싱)"
+    aria-label="논문 검색"
+  />
+  <div class="filter-bar" role="group" aria-label="논문 분류">
+    {
+      filters.map((f, i) => (
+        <button type="button" class="filter-btn" data-filter={f.key} aria-pressed={i === 0 ? 'true' : 'false'}>
+          {f.label} ({f.n})
+        </button>
+      ))
+    }
+  </div>
+  <p id="pubStatus" class="visually-hidden" aria-live="polite"></p>
+
+  {
+    groups.map((g) => (
+      <section class="section-block pub-group" data-type={g.type} id={g.type}>
+        <h2 class="section-title">
+          {g.label} <span class="count">{g.items.length}{pubUnit(g.type)}</span>
+        </h2>
+        <ul class="pub-list">
+          {g.items.map((p) => (
+            <PubItem pub={p} authorNames={profile.authorNames} />
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+  <p id="pubEmpty" class="empty-note" hidden>검색 결과가 없습니다.</p>
+
+  <script>
+    import { setupCopyButtons } from '../lib/copy';
+    setupCopyButtons();
+
+    const search = document.getElementById('pubSearch') as HTMLInputElement;
+    const buttons = [...document.querySelectorAll<HTMLButtonElement>('.filter-btn')];
+    const groups = [...document.querySelectorAll<HTMLElement>('.pub-group')];
+    const status = document.getElementById('pubStatus')!;
+    const empty = document.getElementById('pubEmpty')!;
+    let filter = 'all';
+
+    const apply = () => {
+      const q = search.value.trim().toLowerCase();
+      let shown = 0;
+      for (const g of groups) {
+        let inGroup = 0;
+        const typeOk = filter === 'all' || g.dataset.type === filter;
+        g.querySelectorAll<HTMLElement>('.pub-item').forEach((item) => {
+          const ok = typeOk && (!q || (item.dataset.search ?? '').includes(q));
+          item.hidden = !ok;
+          if (ok) inGroup++;
+        });
+        g.hidden = inGroup === 0;
+        shown += inGroup;
+      }
+      empty.hidden = shown > 0;
+      status.textContent = `${shown}편 표시 중`;
+    };
+
+    buttons.forEach((b) =>
+      b.addEventListener('click', () => {
+        filter = b.dataset.filter ?? 'all';
+        buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        apply();
+      }),
+    );
+    search.addEventListener('input', apply);
+
+    // 인쇄할 때는 필터를 풀고 전체를 출력
+    window.addEventListener('beforeprint', () => {
+      search.value = '';
+      filter = 'all';
+      buttons.forEach((x, i) => x.setAttribute('aria-pressed', String(i === 0)));
+      apply();
+    });
+  </script>
+</BaseLayout>

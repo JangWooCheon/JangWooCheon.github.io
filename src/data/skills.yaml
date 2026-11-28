@@ -1,0 +1,31 @@
+# 기술 역량(도구·언어) — CV에 쓰입니다. 적힌 순서대로 표시됩니다.
+# 방법론·연구 키워드(변화탐지, 지오레퍼런싱 등)는 expertise.yaml에 적습니다.
+
+- group: 딥러닝 프레임워크·모델
+  items:
+    - PyTorch
+    - SegFormer
+    - Mamba
+    - SAM
+    - DINOv3
+    - 멀티모달 LLM
+
+- group: 영상·공간정보 처리
+  items:
+    - OpenCV
+    - PCL
+    - GDAL / Rasterio
+    - QGIS
+    - ArcGIS
+
+- group: 개발 언어
+  items:
+    - Python
+    - C++
+    - C#
+    - MATLAB
+
+- group: 시뮬레이션·플랫폼
+  items:
+    - Unity (라이다·센서 시뮬레이션)
+    - Android (ARCore)

@@ -1,0 +1,42 @@
+---
+// 논문 한 줄 (논문 페이지, 프로젝트 상세의 관련 논문에서 사용)
+import { pubTypeLabels, type Publication } from '../lib/data';
+import { citationText, escapeHtml, highlightAuthors } from '../lib/format';
+
+interface Props {
+  pub: Publication;
+  authorNames: string[];
+  /** 분류 배지(학술지/국제학술대회/국내학술대회) 표시 — 분류가 섞인 목록에서 사용 */
+  showType?: boolean;
+}
+const { pub, authorNames, showType = false } = Astro.props;
+const cite = citationText(pub);
+const authorsHtml = highlightAuthors(pub.authors, authorNames);
+const venueHtml = pub.venue
+  ? ` <em>${escapeHtml(pub.venue)}</em>` +
+    (pub.volume ? `, ${escapeHtml(pub.volume)}` : '') +
+    (pub.pages ? `, ${escapeHtml(pub.pages)}` : '') +
+    '.'
+  : '';
+const html = `${authorsHtml}${pub.authors.endsWith('.') ? '' : '.'} (${pub.year}). <span class="pub-title">${escapeHtml(pub.title)}</span>.${venueHtml}`;
+---
+
+<li class="pub-item" data-type={pub.type} data-search={cite.toLowerCase()}>
+  <span class="pub-year-col">{pub.year}</span>
+  <div class="pub-citation">
+    {
+      (showType || pub.index || pub.award) && (
+        <span class="pub-badges">
+          {showType && <span class="badge accent">{pubTypeLabels[pub.type]}</span>}
+          {pub.index && <span class="badge">{pub.index}</span>}
+          {pub.award && <span class="badge award">{pub.award}</span>}
+        </span>
+      )
+    }
+    <span set:html={html} />
+  </div>
+  <div class="pub-actions">
+    <button type="button" class="mini-btn copy-cite" data-cite={cite}>인용 복사</button>
+    {pub.url && <a class="mini-btn" href={pub.url} target="_blank" rel="noopener">원문</a>}
+  </div>
+</li>

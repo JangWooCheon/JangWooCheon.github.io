@@ -1,0 +1,119 @@
+---
+// 프로젝트 상세 페이지 — src/content/projects/<id>/index.md 하나당 한 페이지
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PubItem from '../../components/PubItem.astro';
+import { getExpertise, getFeaturedProjects, getProfile } from '../../lib/data';
+import { period } from '../../lib/format';
+
+export async function getStaticPaths() {
+  const featured = await getFeaturedProjects();
+  return featured.map((f) => ({ params: { id: f.project.id }, props: f }));
+}
+
+const { project, detail, papers } = Astro.props;
+const { Content } = await render(detail);
+const [profile, expertise] = await Promise.all([getProfile(), getExpertise()]);
+const shownTitle = detail.data.title ?? project.title;
+const areas = expertise.filter((e) => project.areas.includes(e.id));
+const { metrics } = detail.data;
+---
+
+<BaseLayout title={shownTitle} description={detail.data.summary}>
+  <nav class="breadcrumb" aria-label="위치"><a href="/projects/">프로젝트</a> › 상세</nav>
+  <h1 class="page-title">{shownTitle}</h1>
+
+  <dl class="detail-meta">
+    {
+      detail.data.title && (
+        <>
+          <dt>과제명</dt>
+          <dd>{project.title}</dd>
+        </>
+      )
+    }
+    <dt>기간</dt>
+    <dd class="mono">{period(project.start, project.end, true)}</dd>
+    {
+      project.agency && (
+        <>
+          <dt>발주기관</dt>
+          <dd>{project.agency}</dd>
+        </>
+      )
+    }
+    {
+      project.role && (
+        <>
+          <dt>역할</dt>
+          <dd>{project.role}</dd>
+        </>
+      )
+    }
+    {
+      areas.length > 0 && (
+        <>
+          <dt>분야</dt>
+          <dd>
+            {areas.map((a, i) => (
+              <>
+                {i > 0 && ', '}
+                <a href={`/projects/?area=${a.id}#all`}>{a.title}</a>
+              </>
+            ))}
+          </dd>
+        </>
+      )
+    }
+  </dl>
+
+  {
+    metrics.length > 0 && (
+      <ul class="metric-grid" aria-label="핵심 수치">
+        {metrics.map((m) => (
+          <li>
+            <span class="metric-value">{m.value}</span>
+            <span class="metric-label">{m.label}</span>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  {detail.data.tags.length > 0 && <p class="detail-tags">{detail.data.tags.join(' · ')}</p>}
+
+  {
+    detail.data.cover && (
+      <div class="detail-cover">
+        <Image src={detail.data.cover} alt={`${project.title} 대표 이미지`} widths={[800, 1200]} sizes="(max-width: 860px) 100vw, 820px" />
+      </div>
+    )
+  }
+
+  <div class="prose">
+    <Content />
+  </div>
+
+  {
+    papers.length > 0 && (
+      <section class="section-block" style="margin-top:36px">
+        <h2 class="section-title">
+          관련 논문 <span class="count">{papers.length}편</span>
+        </h2>
+        <ul class="pub-list">
+          {papers.map((p) => (
+            <PubItem pub={p} authorNames={profile.authorNames} showType />
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <p class="no-print"><a href="/projects/">← 전체 프로젝트 보기</a></p>
+
+  <script>
+    import { setupCopyButtons } from '../../lib/copy';
+    setupCopyButtons();
+  </script>
+</BaseLayout>

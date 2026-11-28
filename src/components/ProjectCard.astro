@@ -1,0 +1,31 @@
+---
+// 대표 프로젝트 한 건 (클릭하면 상세 페이지로 이동)
+import { Image } from 'astro:assets';
+import type { Project, ProjectDetail } from '../lib/data';
+import { period } from '../lib/format';
+
+interface Props {
+  project: Project;
+  detail: ProjectDetail;
+}
+const { project, detail } = Astro.props;
+const { cover, summary, tags } = detail.data;
+---
+
+<a href={`/projects/${project.id}/`} class="project-card">
+  {
+    cover && (
+      <div class="project-thumb">
+        <Image src={cover} alt="" widths={[400, 800]} sizes="(max-width: 860px) 100vw, 420px" />
+      </div>
+    )
+  }
+  <p class="project-meta">
+    {period(project.start, project.end, true)}{project.agency && ` · ${project.agency}`}
+  </p>
+  <h3 class="project-title">{detail.data.title ?? project.title}</h3>
+  {project.role && <p class="project-role">{project.role}</p>}
+  <p class="project-summary">{summary}</p>
+  {tags.length > 0 && <p class="project-tags">{tags.join(' · ')}</p>}
+  <span class="detail-hint">자세히 보기 →</span>
+</a>

@@ -1,0 +1,101 @@
+---
+// 모든 페이지의 공통 틀: <head>(검색·공유 정보), 상단 메뉴, 본문, 하단
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import { getProfile } from '../lib/data';
+
+interface Props {
+  /** 페이지 이름 (없으면 홈) */
+  title?: string;
+  /** 검색·공유 미리보기 설명 (없으면 profile.yaml의 description) */
+  description?: string;
+  /** 홈 페이지 여부 (공유 미리보기 종류) */
+  isHome?: boolean;
+  /** 페이지에 넣을 구조화 데이터(JSON-LD) */
+  jsonLd?: Record<string, unknown>;
+}
+
+const { title, description, isHome = false, jsonLd } = Astro.props;
+const profile = await getProfile();
+const fullName = `${profile.nameKo} (${profile.nameEn}${profile.suffix ? ', ' + profile.suffix : ''})`;
+const pageTitle = title ? `${title} | ${fullName}` : `${fullName} | 연구 포트폴리오`;
+const metaDescription = description ?? profile.description;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = profile.photo ? new URL(`/images/${profile.photo}`, Astro.site).href : undefined;
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={metaDescription} />
+    <meta name="author" content={profile.nameKo} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- 카카오톡·링크드인 등 링크 공유 미리보기 -->
+    <meta property="og:type" content={isHome ? 'profile' : 'website'} />
+    <meta property="og:site_name" content={fullName} />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:url" content={canonical} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+
+    <!-- 글꼴: 본문 Pretendard, 제목 Noto Serif KR(명조) -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&display=swap" />
+
+    <!-- 화면이 그려지기 전에 테마 적용 (깜빡임 방지): 저장된 선택 → 없으면 기기 설정 -->
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('theme');
+          const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+          if (dark) document.documentElement.dataset.theme = 'dark';
+        } catch (e) {}
+      })();
+    </script>
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <Header profile={profile} />
+    <main class="page">
+      <slot />
+    </main>
+    <footer class="site-footer">© {year} {profile.nameKo} · {profile.nameEn}</footer>
+
+    <script>
+      // 라이트/다크 전환
+      const btn = document.getElementById('themeToggle');
+      const sync = () => {
+        const dark = document.documentElement.dataset.theme === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '라이트' : '다크';
+          btn.setAttribute('aria-label', dark ? '라이트 모드로 전환' : '다크 모드로 전환');
+        }
+      };
+      btn?.addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        if (next === 'dark') document.documentElement.dataset.theme = 'dark';
+        else delete document.documentElement.dataset.theme;
+        try {
+          localStorage.setItem('theme', next);
+        } catch (e) {}
+        sync();
+      });
+      sync();
+    </script>
+  </body>
+</html>

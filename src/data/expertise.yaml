@@ -1,0 +1,65 @@
+# 핵심 역량 — 소개 페이지의 "핵심 역량" 카드이자, 프로젝트 페이지의 분야 필터입니다.
+#
+# id          : 고유 키. projects.yaml 각 과제의 areas 항목에 이 키를 적으면 분야별로 묶입니다.
+# title       : 역량 이름 (한글)
+# short       : 짧은 이름 — 프로젝트 페이지 필터 버튼과 과제 표에 표시
+# en          : 영어 이름 (작게 표시)
+# description : 무엇을 할 수 있는지 한두 문장
+# keywords    : 세부 기술·키워드 (카드 아래 한 줄로 표시)
+#
+# 적힌 순서대로 표시됩니다.
+
+- id: change
+  title: 변화탐지·수치지도 자동갱신
+  short: 변화탐지·지도갱신
+  en: Change Detection & Map Updating
+  description: 항공·위성 영상과 수치지도를 비교해 건물·도로의 변화를 찾아내고, 지도 갱신과 오류 검증을 자동화합니다.
+  keywords:
+    - 변화탐지 (Change Detection)
+    - 의미론적 분할 (Semantic Segmentation)
+    - 수치지도 갱신 (Digital Map Updating)
+    - 파운데이션 모델 (SAM·DINOv3)
+
+- id: georef
+  title: 드론·항공 영상 매핑·정밀 지오레퍼런싱
+  short: 드론 매핑·지오레퍼런싱
+  en: UAV Mapping & Georeferencing
+  description: 위치·자세 정보가 부정확한 드론·헬기 영상도 지상기준점 패치 정합으로 빠르고 정밀하게 좌표를 부여하고, 실시간 영상지도를 만듭니다.
+  keywords:
+    - 자동 지오레퍼런싱 (Automated Georeferencing)
+    - 항공삼각측량 (Aerial Triangulation)
+    - 광속조정 (Bundle Adjustment)
+    - 실시간 영상지도 (UAV Orthomosaic)
+
+- id: disaster
+  title: 재난·해양 영상 모니터링
+  short: 재난·해양 모니터링
+  en: Disaster & Maritime Monitoring
+  description: 산불 화선, 해양 오염, 조난·접경 선박을 드론·헬기·위성 영상에서 탐지하고 현장에 지도로 전달합니다.
+  keywords:
+    - 산불 화선 탐지 (Wildfire Monitoring)
+    - 열화상·SAR·광학 영상
+    - 해양 수색구조 (Maritime SAR)
+    - 선박 탐지·모니터링
+
+- id: 3d
+  title: 3차원 복원·디지털트윈
+  short: 3차원 복원
+  en: 3D Reconstruction & Digital Twin
+  description: 스테레오·다시점 영상으로 지하시설물, 수중 구조물, 도시 공간을 3차원으로 복원하고 시각화합니다.
+  keywords:
+    - 3차원 복원 (3D Reconstruction)
+    - 다시점 스테레오 (Multi-View Stereo)
+    - 스테레오 비전 (Stereo Vision)
+    - 디지털트윈 (Digital Twin)
+
+- id: positioning
+  title: 다중센서 융합 측위·자율주행
+  short: 측위·자율주행
+  en: Multi-Sensor Positioning
+  description: 영상·라이다·레이더·GNSS를 융합해 차량과 단말의 위치를 정밀하게 결정하고, 자율주행 알고리즘 검증용 센서 시뮬레이션을 만듭니다.
+  keywords:
+    - 다중센서 융합 (Multi-Sensor Fusion)
+    - 참조 기반 측위 (Reference-based Positioning)
+    - Visual SLAM · PnP
+    - 라이다·센서 시뮬레이션
