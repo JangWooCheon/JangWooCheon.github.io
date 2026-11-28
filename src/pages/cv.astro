@@ -1,0 +1,267 @@
+---
+// CV 전체 한 장 — 화면에서 보거나, 인쇄하거나, 배포 때 자동으로 만들어지는 /cv.pdf 로 내려받음
+// 순서: 학력 → 경력 → 연구과제 → 논문 → 지식재산권·공인 검증 → 수상 → 강의 → 학술 활동 → 기술 역량
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  getAchievements,
+  getCareer,
+  getProfile,
+  getProjects,
+  getPublications,
+  getSkills,
+  isPaper,
+  pubTypeLabels,
+} from '../lib/data';
+import { escapeHtml, highlightAuthors, inline, period } from '../lib/format';
+
+const [profile, career, achievements, projects, pubs, skills] = await Promise.all([
+  getProfile(),
+  getCareer(),
+  getAchievements(),
+  getProjects(),
+  getPublications(),
+  getSkills(),
+]);
+
+const papers = pubs.filter(isPaper);
+const talks = pubs.filter((p) => !isPaper(p));
+const pubGroups = (['journal', 'intl', 'dom'] as const)
+  .map((type) => ({ type, label: pubTypeLabels[type], items: pubs.filter((p) => p.type === type) }))
+  .filter((g) => g.items.length > 0);
+
+const pubHtml = (p: (typeof pubs)[number]) =>
+  `${highlightAuthors(p.authors, profile.authorNames)}${p.authors.endsWith('.') ? '' : '.'} (${p.year}). ` +
+  `<span class="pub-title">${escapeHtml(p.title)}</span>.` +
+  (p.venue
+    ? ` <em>${escapeHtml(p.venue)}</em>` + (p.volume ? `, ${escapeHtml(p.volume)}` : '') + (p.pages ? `, ${escapeHtml(p.pages)}` : '') + '.'
+    : '') +
+  (p.index ? ` [${escapeHtml(p.index)}]` : '') +
+  (p.award ? ` <strong>(${escapeHtml(p.award)})</strong>` : '');
+
+const siteUrl = Astro.site?.href.replace(/\/$/, '') ?? '';
+const fileName = `${profile.nameKo}_CV.pdf`;
+---
+
+<BaseLayout title="CV" description={`${profile.nameKo} 이력서(CV) — 학력, 경력, 연구과제, 논문, 수상`}>
+  <div class="cv-actions">
+    <a class="btn primary" href="/cv.pdf" download={fileName}>PDF 다운로드</a>
+    <button type="button" class="btn" id="printBtn">인쇄</button>
+  </div>
+
+  <article class="cv-sheet">
+    <header class="cv-header">
+      <h1>{profile.nameKo}<span class="en">{profile.nameEn}{profile.suffix && `, ${profile.suffix}`}</span></h1>
+      <div class="cv-role">{profile.roles.join(' · ')} · {profile.degree}</div>
+      <div class="cv-contact">
+        <span>Email: {profile.email}</span>
+        {profile.phone && <span>Tel: {profile.phone}</span>}
+        {siteUrl && <span>Web: {siteUrl.replace(/^https?:\/\//, '')}</span>}
+      </div>
+    </header>
+
+    <section class="cv-section" id="education">
+      <h2>학력</h2>
+      <ul class="cv-rows">
+        {
+          career.education.map((e) => (
+            <li>
+              <span class="when">{e.start} – {e.end}</span>
+              <span class="what">
+                <strong>{e.school}</strong> {e.degree}
+                {e.thesis && <span class="note">학위논문: {e.thesis}{e.lab && ` (${e.lab})`}</span>}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="cv-section" id="experience">
+      <h2>경력</h2>
+      <ul class="cv-rows">
+        {
+          career.experience.map((e) => (
+            <li>
+              <span class="when">{e.start} – {e.end}</span>
+              <span class="what">
+                <strong>{e.title}</strong>
+                {e.description && <span class="note" set:html={inline(e.description)} />}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="cv-section" id="projects">
+      <h2>연구과제 ({projects.length}건)</h2>
+      <table class="data-table cv-table stack">
+        <thead>
+          <tr>
+            <th style="width:130px">기간</th>
+            <th>과제명</th>
+            <th style="width:150px">발주기관</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            projects.map((p) => (
+              <tr>
+                <td class="mono">{period(p.start, p.end, true)}</td>
+                <td>
+                  {p.title}
+                  {p.role && <span class="cell-sub">역할: {p.role}</span>}
+                </td>
+                <td>{p.agency || '—'}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </section>
+
+    <section class="cv-section" id="publications">
+      <h2>논문 ({papers.length}편)</h2>
+      {
+        pubGroups.map((g) => (
+          <>
+            <h3>
+              {g.label} ({g.items.length}편)
+            </h3>
+            <ol class="cv-pubs">
+              {g.items.map((p) => (
+                <li set:html={pubHtml(p)} />
+              ))}
+            </ol>
+          </>
+        ))
+      }
+    </section>
+
+    {
+      talks.length > 0 && (
+        <section class="cv-section" id="talks">
+          <h2>학술 발표 (초록, {talks.length}건)</h2>
+          <ol class="cv-pubs">
+            {talks.map((p) => (
+              <li set:html={pubHtml(p)} />
+            ))}
+          </ol>
+        </section>
+      )
+    }
+
+    {
+      (achievements.certifications.length > 0 || achievements.patents.length > 0) && (
+        <section class="cv-section" id="ip">
+          <h2>지식재산권 및 공인 검증</h2>
+          <ul class="cv-rows">
+            {achievements.patents.map((p) => (
+              <li>
+                <span class="when">{p.date}</span>
+                <span class="what">
+                  <strong>
+                    [{p.type}
+                    {p.status && ` ${p.status}`}]
+                  </strong>{' '}
+                  {p.title}
+                  {p.number && <span class="note">{p.number}</span>}
+                </span>
+              </li>
+            ))}
+            {achievements.certifications.map((c) => (
+              <li>
+                <span class="when">{c.date}</span>
+                <span class="what">
+                  <strong>[공인 검증]</strong> {c.target}
+                  <span class="note">
+                    {c.org}
+                    {c.result && ` — ${c.result}`}
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      achievements.awards.length > 0 && (
+        <section class="cv-section" id="awards">
+          <h2>수상</h2>
+          <ul class="cv-rows">
+            {achievements.awards.map((a) => (
+              <li>
+                <span class="when">{a.date}</span>
+                <span class="what">
+                  <strong>{a.title}</strong>, {a.org}
+                  {a.detail && <span class="note">{a.detail}</span>}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      career.teaching.length > 0 && (
+        <section class="cv-section" id="teaching">
+          <h2>강의</h2>
+          <ul class="cv-rows">
+            {career.teaching.map((t) => (
+              <li>
+                <span class="when">{t.period}</span>
+                <span class="what">
+                  <strong>{t.course}</strong>
+                  {(t.level || t.term) && ` (${[t.level, t.term].filter(Boolean).join(', ')})`}
+                  {t.school && <span class="note">{t.school}</span>}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      career.activities.length > 0 && (
+        <section class="cv-section" id="activities">
+          <h2>학술 및 대외 활동</h2>
+          <ul class="cv-rows">
+            {career.activities.map((a) => (
+              <li>
+                <span class="what">
+                  <strong>{a.label}</strong> <span set:html={inline(a.description)} />
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      skills.length > 0 && (
+        <section class="cv-section" id="skills">
+          <h2>기술 역량</h2>
+          <ul class="cv-rows">
+            {skills.map((g) => (
+              <li>
+                <span class="what">
+                  <strong>{g.group}</strong>
+                  <span class="note">{g.items.join(', ')}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </article>
+
+  <script>
+    document.getElementById('printBtn')?.addEventListener('click', () => window.print());
+  </script>
+</BaseLayout>

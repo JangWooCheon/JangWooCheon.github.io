@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getExpertise, getFeaturedProjects, getProjects } from '../../lib/data';
+import { period } from '../../lib/format';
+
+const [featured, projects, expertise] = await Promise.all([getFeaturedProjects(), getProjects(), getExpertise()]);
+const detailIds = new Set(featured.map((f) => f.project.id));
+const areaTitle = new Map(expertise.map((e) => [e.id, e.short ?? e.title]));
+const filters = [
+  { key: 'all', label: '전체', n: projects.length },
+  ...expertise.map((e) => ({
+    key: e.id,
+    label: e.short ?? e.title,
+    n: projects.filter((p) => p.areas.includes(e.id)).length,
+  })),
+].filter((f) => f.n > 0);
+---
+
+<BaseLayout title="프로젝트" description={`연구과제 ${projects.length}건 — 대표 프로젝트와 분야별 전체 과제 목록`}>
+  <h1 class="page-title">프로젝트</h1>
+  <p class="page-lead">연구과제 {projects.length}건에 참여했습니다. 대표 프로젝트를 누르면 상세 내용을 볼 수 있습니다.</p>
+
+  {
+    featured.length > 0 && (
+      <section class="section-block" id="featured">
+        <h2 class="section-title">대표 프로젝트</h2>
+        <div class="project-grid">
+          {featured.map(({ project, detail }) => (
+            <ProjectCard project={project} detail={detail} />
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section-block" id="all">
+    <h2 class="section-title">전체 참여 과제 <span class="count" id="projCount">{projects.length}건</span></h2>
+    <div class="filter-bar" role="group" aria-label="과제 분야">
+      {
+        filters.map((f, i) => (
+          <button type="button" class="filter-btn" data-filter={f.key} aria-pressed={i === 0 ? 'true' : 'false'}>
+            {f.label} ({f.n})
+          </button>
+        ))
+      }
+    </div>
+    <table class="data-table stack project-table">
+      <thead>
+        <tr>
+          <th style="width:150px">기간</th>
+          <th>과제명</th>
+          <th style="width:170px">발주기관</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          projects.map((p) => (
+            <tr data-areas={p.areas.join(' ')}>
+              <td class="mono">{period(p.start, p.end, true)}</td>
+              <td>
+                {detailIds.has(p.id) ? <a href={`/projects/${p.id}/`}>{p.title}</a> : p.title}
+                <span class="cell-sub">
+                  {p.role && <>역할: {p.role}</>}
+                  {p.role && p.areas.length > 0 && ' · '}
+                  {p.areas.map((a) => areaTitle.get(a)).join(', ')}
+                </span>
+              </td>
+              <td>{p.agency || '—'}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </section>
+
+  <script>
+    // 분야 필터: 버튼으로 고르거나, 주소 끝에 ?area=분야id 를 붙여 바로 열 수 있음
+    const buttons = [...document.querySelectorAll<HTMLButtonElement>('#all .filter-btn')];
+    const rows = [...document.querySelectorAll<HTMLTableRowElement>('.project-table tbody tr')];
+    const count = document.getElementById('projCount');
+    const total = rows.length;
+
+    const apply = (key: string) => {
+      if (!buttons.some((b) => b.dataset.filter === key)) key = 'all';
+      let shown = 0;
+      for (const r of rows) {
+        const ok = key === 'all' || (r.dataset.areas ?? '').split(' ').includes(key);
+        r.hidden = !ok;
+        if (ok) shown++;
+      }
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === key)));
+      if (count) count.textContent = key === 'all' ? `${total}건` : `${shown}건 / 전체 ${total}건`;
+      const url = new URL(location.href);
+      if (key === 'all') url.searchParams.delete('area');
+      else url.searchParams.set('area', key);
+      history.replaceState(null, '', url);
+    };
+
+    buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter ?? 'all')));
+    apply(new URLSearchParams(location.search).get('area') ?? 'all');
+    window.addEventListener('beforeprint', () => apply('all'));
+  </script>
+</BaseLayout>

@@ -1,0 +1,275 @@
+---
+// 소개 페이지 — 산학 독자가 처음 10초 안에 볼 요약: 한 줄 소개, 실적 숫자, 핵심 역량, 대표 프로젝트, 소식, 이력 요약
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import {
+  getAchievements,
+  getCareer,
+  getExpertise,
+  getFeaturedProjects,
+  getNews,
+  getProfile,
+  getProjects,
+  getPublications,
+  isPaper,
+} from '../lib/data';
+import { inline } from '../lib/format';
+
+const [profile, career, achievements, news, expertise, projects, pubs, featured] = await Promise.all([
+  getProfile(),
+  getCareer(),
+  getAchievements(),
+  getNews(),
+  getExpertise(),
+  getProjects(),
+  getPublications(),
+  getFeaturedProjects(),
+]);
+
+const unique = (xs: string[]) => [...new Set(xs.filter(Boolean))];
+const pubCount = (t: string) => pubs.filter((p) => p.type === t).length;
+
+// 발주기관별 과제 수 (많은 순)
+const agencyCounts = [...projects.reduce((m, p) => (p.agency ? m.set(p.agency, (m.get(p.agency) ?? 0) + 1) : m), new Map<string, number>())]
+  .sort((a, b) => b[1] - a[1]);
+const firstYear = Math.min(...projects.map((p) => Number(p.start.slice(0, 4))));
+
+// 실적 숫자 (0건인 항목은 숨김). 수상·공인 검증은 CV에만 표시
+const stats = [
+  {
+    n: projects.length,
+    unit: '건',
+    label: '연구과제',
+    sub: `${firstYear}년부터 참여`,
+    href: '/projects/#all',
+  },
+  {
+    n: agencyCounts.length,
+    unit: '곳',
+    label: '발주기관',
+    sub: `${agencyCounts.slice(0, 2).map(([a]) => a).join(' · ')} 등`,
+    href: '/projects/#all',
+  },
+  {
+    n: pubs.filter(isPaper).length,
+    unit: '편',
+    label: '논문',
+    sub: `학술지 ${pubCount('journal')} · 국제학술대회 ${pubCount('intl')}`,
+    href: '/publications/',
+  },
+  {
+    n: achievements.patents.length,
+    unit: '건',
+    label: '특허·SW 등록',
+    sub: unique(achievements.patents.map((p) => p.type)).join(' · '),
+    href: '/cv/#ip',
+  },
+].filter((s) => s.n > 0);
+
+const areaCount = (id: string) => projects.filter((p) => p.areas.includes(id)).length;
+
+// 주소를 넣은 링크만 표시
+const linkLabels = { scholar: 'Google Scholar', orcid: 'ORCID', github: 'GitHub', linkedin: 'LinkedIn' } as const;
+const links = (Object.keys(linkLabels) as (keyof typeof linkLabels)[])
+  .map((key) => ({ label: linkLabels[key], url: profile.links[key] }))
+  .filter((l): l is { label: string; url: string } => !!l.url && l.url !== '#');
+
+// 검색엔진용 인물 정보
+const site = Astro.site?.href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.nameKo,
+  alternateName: profile.nameEn,
+  jobTitle: profile.roles,
+  email: `mailto:${profile.email}`,
+  url: site,
+  description: profile.description,
+  alumniOf: [...new Set(career.education.map((e) => e.school.split(' ')[0]))],
+  knowsAbout: [...profile.fields, ...expertise.map((e) => e.title)],
+  sameAs: Object.values(profile.links).filter((u) => u && u !== '#'),
+};
+---
+
+<BaseLayout isHome jsonLd={jsonLd}>
+  <header class="profile-header" id="about">
+    {profile.photo && <img class="profile-photo" src={`/images/${profile.photo}`} alt={profile.nameKo} width="88" height="88" />}
+    <div class="profile-text">
+      <h1 class="profile-name">
+        {profile.nameKo}
+        <span class="profile-name-en">{profile.nameEn}{profile.suffix && `, ${profile.suffix}`}</span>
+      </h1>
+      <p class="profile-role">{[...profile.roles, profile.degree].join(' · ')}</p>
+      <ul class="profile-contact">
+        <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+        <li>{profile.location}</li>
+        {
+          links.map((l) => (
+            <li>
+              <a href={l.url} target="_blank" rel="noopener">
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div class="profile-actions">
+      <a class="btn primary" href="/cv/">CV · PDF</a>
+      <a class="btn" href={`mailto:${profile.email}`}>이메일 문의</a>
+    </div>
+  </header>
+
+  <section class="section-block intro">
+    <h2 class="visually-hidden">소개</h2>
+    {profile.tagline && <p class="lead-text">{profile.tagline}</p>}
+    <p class="bio-text" set:html={inline(profile.bio)} />
+    {
+      profile.fields.length > 0 && (
+        <p class="field-line">
+          <span class="field-label">연구 분야</span>
+          {profile.fields.join(' · ')}
+        </p>
+      )
+    }
+
+    <ul class="stat-grid" aria-label="주요 실적">
+      {
+        stats.map((s) => (
+          <li>
+            <a class="stat-card" href={s.href}>
+              <span class="stat-num">
+                {s.n}
+                <small>{s.unit}</small>
+              </span>
+              <span class="stat-label">{s.label}</span>
+              {s.sub && <span class="stat-sub">{s.sub}</span>}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  {
+    expertise.length > 0 && (
+      <section class="section-block" id="expertise">
+        <h2 class="section-title">핵심 역량</h2>
+        <ul class="expertise-list">
+          {expertise.map((e) => (
+            <li class="expertise-item">
+              <div>
+                <h3>{e.title}</h3>
+                {e.en && <p class="expertise-en">{e.en}</p>}
+                {areaCount(e.id) > 0 && (
+                  <a class="expertise-link" href={`/projects/?area=${e.id}#all`}>
+                    관련 과제 {areaCount(e.id)}건 →
+                  </a>
+                )}
+              </div>
+              <div>
+                <p class="expertise-desc">{e.description}</p>
+                {e.keywords.length > 0 && <p class="expertise-keywords">{e.keywords.join(' · ')}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  {
+    featured.length > 0 && (
+      <section class="section-block" id="featured">
+        <h2 class="section-title">
+          대표 프로젝트
+          <a class="section-more" href="/projects/">
+            전체 과제 {projects.length}건 →
+          </a>
+        </h2>
+        <div class="project-grid">
+          {featured.map(({ project, detail }) => (
+            <ProjectCard project={project} detail={detail} />
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    news.length > 0 && (
+      <section class="section-block" id="news">
+        <h2 class="section-title">소식</h2>
+        <ul class="news-list">
+          {news.slice(0, 5).map((n) => (
+            <li class="news-item">
+              <span class="news-date">{n.date}</span>
+              <span set:html={inline(n.text)} />
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <section class="section-block" id="career">
+    <h2 class="section-title">
+      경력·학력
+      <a class="section-more" href="/cv/">전체 이력(CV) →</a>
+    </h2>
+    <div class="brief-grid">
+      <div>
+        <h3 class="brief-heading">경력</h3>
+        <ul class="brief-list">
+          {
+            career.experience.map((e) => (
+              <li>
+                <span class="brief-when">
+                  {e.start} – {e.end}
+                </span>
+                <span class="brief-what">{e.title}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div>
+        <h3 class="brief-heading">학력</h3>
+        <ul class="brief-list">
+          {
+            career.education.map((e) => (
+              <li>
+                <span class="brief-when">
+                  {e.start} – {e.end}
+                </span>
+                <span class="brief-what">
+                  {e.degree}
+                  <span class="brief-sub">{e.school}</span>
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {
+    profile.collaboration.length > 0 && (
+      <section class="section-block" id="contact">
+        <h2 class="section-title">연구 협력</h2>
+        <ul class="collab-list">
+          {profile.collaboration.map((c) => (
+            <li>
+              <strong>{c.title}</strong>
+              {c.description && <span>{c.description}</span>}
+            </li>
+          ))}
+        </ul>
+        <a class="btn primary collab-btn" href={`mailto:${profile.email}`}>
+          이메일로 문의하기
+        </a>
+      </section>
+    )
+  }
+</BaseLayout>

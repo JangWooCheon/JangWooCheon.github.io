@@ -1,0 +1,9 @@
+# 빌드 결과물과 설치 파일
+node_modules/
+dist/
+.astro/
+
+# 로컬 설정
+.claude/
+.DS_Store
+Thumbs.db

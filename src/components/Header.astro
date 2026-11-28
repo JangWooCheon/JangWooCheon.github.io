@@ -1,0 +1,28 @@
+---
+interface Props {
+  profile: { nameKo: string; nameEn: string; suffix: string };
+}
+const { profile } = Astro.props;
+
+const items = [
+  { href: '/', label: '소개' },
+  { href: '/projects/', label: '프로젝트' },
+  { href: '/publications/', label: '논문' },
+  { href: '/cv/', label: 'CV' },
+];
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<header class="top-nav">
+  <div class="top-nav-inner">
+    <a href="/" class="nav-brand">
+      <span class="brand-ko">{profile.nameKo}</span>
+      <span class="brand-en">{profile.nameEn}{profile.suffix && `, ${profile.suffix}`}</span>
+    </a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      {items.map((it) => <a href={it.href} aria-current={isActive(it.href) ? 'page' : undefined}>{it.label}</a>)}
+    </nav>
+    <button id="themeToggle" class="nav-btn" type="button" aria-label="다크 모드로 전환">다크</button>
+  </div>
+</header>
