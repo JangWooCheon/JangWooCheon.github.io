@@ -1,1120 +1,127 @@
 <!DOCTYPE html>
-<html lang="ko" class="scroll-smooth">
+<html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>천장우 (Jangwoo Cheon, Ph.D.) | Curriculum Vitae & Research Portfolio</title>
-  
-  <!-- Tailwind CSS & Google Fonts -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  
-  <!-- Tailwind Custom Configuration -->
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Inter"', '"Noto Sans KR"', 'sans-serif'],
-          },
-          colors: {
-            navy: {
-              DEFAULT: '#0f2942',
-              light: '#1a3c5e',
-              dark: '#091929',
-            },
-            teal: {
-              DEFAULT: '#0d9488',
-              light: '#14b8a6',
-              dark: '#0f766e',
-            }
-          }
-        }
-      }
-    }
-  </script>
-
-  <style>
-    /* 커스텀 스크롤바 및 기본 타이포그래피 보정 */
-    body {
-      font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
-      word-break: keep-all;
-    }
-
-    /* 본인 성명 하이라이트 스타일 */
-    .author-highlight {
-      font-weight: 700;
-      color: #0f2942;
-      background-color: rgba(13, 148, 136, 0.12);
-      padding: 0.05rem 0.3rem;
-      border-radius: 0.25rem;
-    }
-    .dark .author-highlight {
-      color: #5eead4;
-      background-color: rgba(20, 184, 166, 0.2);
-    }
-
-    /* 토스트 메시지 애니메이션 */
-    @keyframes fadeInOut {
-      0% { opacity: 0; transform: translateY(12px); }
-      15% { opacity: 1; transform: translateY(0); }
-      85% { opacity: 1; transform: translateY(0); }
-      100% { opacity: 0; transform: translateY(12px); }
-    }
-    .toast-animate {
-      animation: fadeInOut 2.6s ease forwards;
-    }
-
-    /* 인쇄 및 PDF 저장 전용 스타일 (@media print) */
-    @media print {
-      @page {
-        size: A4 portrait;
-        margin: 14mm 14mm 14mm 14mm;
-      }
-      html, body {
-        background: #ffffff !important;
-        color: #0f172a !important;
-        font-size: 9.5pt !important;
-        line-height: 1.45 !important;
-      }
-      /* 웹 전용 인터랙티브 요소 및 네비게이션 숨김 */
-      .no-print {
-        display: none !important;
-      }
-      /* 인쇄 시 다크모드 강제 해제 */
-      .dark * {
-        background-color: transparent !important;
-        color: #0f172a !important;
-        border-color: #cbd5e1 !important;
-      }
-      .hero-print-header {
-        background: #ffffff !important;
-        color: #0f2942 !important;
-        border-bottom: 2px solid #0f2942 !important;
-        padding: 0 0 12px 0 !important;
-      }
-      .hero-print-header h1,
-      .hero-print-header p,
-      .hero-print-header span {
-        color: #0f2942 !important;
-      }
-      .print-card {
-        box-shadow: none !important;
-        border: 1px solid #cbd5e1 !important;
-        break-inside: avoid;
-      }
-      .section-break {
-        break-inside: avoid;
-      }
-      .author-highlight {
-        background-color: transparent !important;
-        text-decoration: underline;
-        color: #0f2942 !important;
-        padding: 0 !important;
-      }
-      main {
-        max-width: 100% !important;
-        padding: 0 !important;
-        margin: 0 !important;
-      }
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>천장우 (Jangwoo Cheon, Ph.D.) | GeoAI & Spatial Information</title>
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 antialiased">
+<body>
+  <div class="page-wrapper">
+    <main class="main-content">
+      <!-- About / Bio -->
+      <section class="section-block">
+        <h2 class="section-title">About</h2>
+        <p class="bio-text">
+          안녕하세요. <strong>㈜이노팸 책임연구원</strong>이자 <strong>서울시립대학교 공간정보공학과 강사</strong>로 재직 중인 <strong>천장우</strong>입니다.
+          GeoAI, 딥러닝, 사진측량(Photogrammetry) 및 컴퓨터 비전 기술을 융합하여 항공·드론·위성·다중센서 영상으로부터
+          <strong>고정밀 지오레퍼런싱, 3차원 공간 복원, 건물·도로 변화탐지 및 수치지도 자동 갱신, 재난(산불·해양) 실시간 모니터링</strong> 알고리즘을 연구하고 실용화하는 R&D를 수행하고 있습니다.
+        </p>
 
-  <!-- 상단 고정 네비게이션 바 (Sticky Nav) -->
-  <nav class="no-print sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2">
-      <a href="#top" class="font-extrabold text-navy dark:text-white tracking-tight text-sm sm:text-base flex items-center gap-2 shrink-0">
-        <span class="w-2.5 h-2.5 rounded-full bg-teal"></span>
-        <span>J. Cheon, Ph.D.</span>
-      </a>
-      
-      <!-- 섹션 앵커 링크 -->
-      <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
-        <a href="#research" class="hover:text-teal dark:hover:text-teal-light transition-colors">연구분야</a>
-        <a href="#career" class="hover:text-teal dark:hover:text-teal-light transition-colors">경력·학력</a>
-        <a href="#teaching-awards" class="hover:text-teal dark:hover:text-teal-light transition-colors">강의·수상</a>
-        <a href="#publications" class="hover:text-teal dark:hover:text-teal-light transition-colors">논문·학술대회</a>
-        <a href="#projects" class="hover:text-teal dark:hover:text-teal-light transition-colors">프로젝트</a>
-      </div>
-
-      <!-- 우측 유틸리티 버튼 그룹 -->
-      <div class="flex items-center gap-1.5 sm:gap-2">
-        <button id="copyEmailBtn" type="button" title="이메일 주소 복사"
-          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 transition-colors">
-          <svg class="w-3.5 h-3.5 text-teal" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-          </svg>
-          <span class="hidden sm:inline">이메일 복사</span>
-        </button>
-
-        <button id="themeToggleBtn" type="button" title="라이트/다크 모드 전환"
-          class="inline-flex items-center justify-center p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 transition-colors"
-          aria-label="테마 전환">
-          <!-- Sun Icon (Dark mode active) -->
-          <svg id="sunIcon" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="5"></circle>
-            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
-          </svg>
-          <!-- Moon Icon (Light mode active) -->
-          <svg id="moonIcon" class="w-4 h-4 block dark:hidden text-navy" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
-
-        <button onclick="prepareAndPrint()" type="button"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-navy hover:bg-navy-light text-white dark:bg-teal dark:hover:bg-teal-dark transition-colors shadow-sm">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
-            <rect x="6" y="14" width="12" height="8"></rect>
-          </svg>
-          <span>PDF 저장 / 인쇄</span>
-        </button>
-      </div>
-    </div>
-    <!-- 모바일 가로 스크롤 섹션 메뉴 -->
-    <div class="md:hidden flex items-center gap-4 px-4 py-2 overflow-x-auto text-xs font-medium text-slate-600 dark:text-slate-300 border-t border-slate-100 dark:border-slate-800/80">
-      <a href="#research" class="shrink-0 hover:text-teal">연구분야</a>
-      <a href="#career" class="shrink-0 hover:text-teal">경력·학력</a>
-      <a href="#teaching-awards" class="shrink-0 hover:text-teal">강의·수상</a>
-      <a href="#publications" class="shrink-0 hover:text-teal">논문·학술대회</a>
-      <a href="#projects" class="shrink-0 hover:text-teal">프로젝트</a>
-    </div>
-  </nav>
-
-  <!-- 상단 프로필 히어로 섹션 -->
-  <header id="top" class="hero-print-header bg-gradient-to-br from-navy via-navy-light to-slate-900 text-white border-b border-slate-800">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-        <div>
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal/20 border border-teal/40 text-teal-light text-xs font-semibold tracking-wider uppercase mb-3">
-            <span>Curriculum Vitae · GeoAI &amp; Photogrammetry R&amp;D</span>
-          </div>
-          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <span>천장우</span>
-            <span class="text-lg sm:text-2xl font-medium text-slate-300">Jangwoo Cheon, Ph.D.</span>
-          </h1>
-          <p class="mt-2.5 text-base sm:text-lg font-medium text-slate-200">
-            ㈜이노팸 책임연구원 <span class="mx-2 text-teal-light">|</span> 공학박사 (공간정보공학) · 서울시립대학교 강사
-          </p>
-        </div>
-
-        <!-- 연락처 정보 (주소 제외) -->
-        <div class="flex flex-col sm:flex-row md:flex-col gap-2.5 text-sm text-slate-200 bg-white/5 border border-white/10 rounded-xl p-4 backdrop-blur-sm">
-          <a href="tel:010-9089-7679" class="inline-flex items-center gap-2.5 hover:text-teal-light transition-colors">
-            <svg class="w-4 h-4 text-teal-light shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-            </svg>
-            <span class="font-medium">010-9089-7679</span>
-          </a>
-          <a href="mailto:cjw@innopam.com" class="inline-flex items-center gap-2.5 hover:text-teal-light transition-colors">
-            <svg class="w-4 h-4 text-teal-light shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-              <polyline points="22,6 12,13 2,6"></polyline>
-            </svg>
-            <span class="font-medium">cjw@innopam.com</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- 핵심 요약 통계 배지 5종 -->
-      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-8">
-        <div class="bg-white/10 border border-white/15 rounded-xl px-4 py-3">
-          <div class="text-xs text-slate-300 font-medium">최종 학위</div>
-          <div class="text-lg sm:text-xl font-extrabold text-white mt-0.5">공학박사 <span class="text-xs font-semibold text-teal-light">Ph.D.</span></div>
-        </div>
-        <div class="bg-white/10 border border-white/15 rounded-xl px-4 py-3">
-          <div class="text-xs text-slate-300 font-medium">학술지 논문</div>
-          <div class="text-lg sm:text-xl font-extrabold text-white mt-0.5">8<span class="text-sm font-normal text-slate-300 ml-0.5">편</span></div>
-        </div>
-        <div class="bg-white/10 border border-white/15 rounded-xl px-4 py-3">
-          <div class="text-xs text-slate-300 font-medium">국내외 학술대회</div>
-          <div class="text-lg sm:text-xl font-extrabold text-white mt-0.5">34<span class="text-sm font-normal text-slate-300 ml-0.5">편</span></div>
-        </div>
-        <div class="bg-white/10 border border-white/15 rounded-xl px-4 py-3">
-          <div class="text-xs text-slate-300 font-medium">R&amp;D 프로젝트</div>
-          <div class="text-lg sm:text-xl font-extrabold text-white mt-0.5">20<span class="text-sm font-normal text-slate-300 ml-0.5">건</span></div>
-        </div>
-        <div class="col-span-2 sm:col-span-1 bg-teal/20 border border-teal/40 rounded-xl px-4 py-3">
-          <div class="text-xs text-teal-light font-medium">학술 수상</div>
-          <div class="text-lg sm:text-xl font-extrabold text-white mt-0.5">우수논문상 <span class="text-teal-light">3회</span></div>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- 메인 콘텐츠 컨테이너 -->
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-12">
-
-    <!-- 1. 연구분야 (Research Interests) -->
-    <section id="research" class="scroll-mt-24 section-break">
-      <div class="flex items-center justify-between border-b-2 border-navy dark:border-slate-700 pb-2.5 mb-5">
-        <h2 class="text-xl font-extrabold text-navy dark:text-white tracking-tight">연구분야</h2>
-        <span class="text-xs font-bold tracking-widest text-teal uppercase">Research Interests</span>
-      </div>
-
-      <div class="print-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5">
-        <div>
-          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">주연구분야 (Core Domains)</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-navy text-white dark:bg-teal dark:text-white shadow-xs">GeoAI</span>
-            <span class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-navy text-white dark:bg-teal dark:text-white shadow-xs">Deep Learning</span>
-            <span class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-navy/10 text-navy dark:bg-slate-800 dark:text-teal-light border border-navy/20 dark:border-slate-700">Geoinformatics</span>
-            <span class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-navy/10 text-navy dark:bg-slate-800 dark:text-teal-light border border-navy/20 dark:border-slate-700">Photogrammetry</span>
-            <span class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-navy/10 text-navy dark:bg-slate-800 dark:text-teal-light border border-navy/20 dark:border-slate-700">Computer Vision</span>
-            <span class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-navy/10 text-navy dark:bg-slate-800 dark:text-teal-light border border-navy/20 dark:border-slate-700">Remote Sensing</span>
-          </div>
-        </div>
-
-        <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">세부연구주제 (Specialized Topics)</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1 rounded-full text-xs font-medium bg-teal/10 text-teal-dark dark:bg-teal/15 dark:text-teal-light border border-teal/25">Change Detection</span>
-            <span class="px-3 py-1 rounded-full text-xs font-medium bg-teal/10 text-teal-dark dark:bg-teal/15 dark:text-teal-light border border-teal/25">Semantic Segmentation</span>
-            <span class="px-3 py-1 rounded-full text-xs font-medium bg-teal/10 text-teal-dark dark:bg-teal/15 dark:text-teal-light border border-teal/25">Digital Map Updating</span>
-            <span class="px-3 py-1 rounded-full text-xs font-medium bg-teal/10 text-teal-dark dark:bg-teal/15 dark:text-teal-light border border-teal/25">Wildfire Monitoring</span>
-            <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Automated Georeferencing</span>
-            <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Aerial Triangulation</span>
-            <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700">3D Reconstruction</span>
-            <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Multi-View Stereo</span>
-            <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Multi-Sensor Fusion</span>
-            <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Reference-based Positioning</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. 직무 및 이력 (Experience) & 학력 (Education) -->
-    <div id="career" class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-2 gap-8">
-      
-      <!-- 직무 및 이력 -->
-      <section class="section-break">
-        <div class="flex items-center justify-between border-b-2 border-navy dark:border-slate-700 pb-2.5 mb-5">
-          <h2 class="text-xl font-extrabold text-navy dark:text-white tracking-tight">직무 및 이력</h2>
-          <span class="text-xs font-bold tracking-widest text-teal uppercase">Experience</span>
-        </div>
-
-        <div class="print-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
-          <ol class="relative border-l-2 border-slate-200 dark:border-slate-700 ml-2.5 space-y-6">
-            <li class="pl-6 relative">
-              <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-teal ring-4 ring-teal/20"></span>
-              <div class="flex flex-wrap items-center gap-2 mb-1">
-                <span class="text-xs font-bold text-teal dark:text-teal-light tabular-nums">2025.04.01 – 현재</span>
-                <span class="px-2 py-0.5 text-[10px] font-bold uppercase rounded bg-teal/15 text-teal-dark dark:text-teal-light">Current</span>
-              </div>
-              <h3 class="text-base font-bold text-navy dark:text-white">㈜이노팸 책임연구원</h3>
-              <p class="text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
-                GeoAI 기반 공간정보 변화탐지, 객체추출 및 영상 처리 프로젝트 총괄 및 핵심 알고리즘 개발
-              </p>
-            </li>
-
-            <li class="pl-6 relative">
-              <span class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-navy dark:bg-slate-400"></span>
-              <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums mb-1">2020.03.16 – 2025.03.31</div>
-              <h3 class="text-base font-bold text-navy dark:text-white">서울시립대학교 도시과학연구원 선임연구원</h3>
-              <p class="text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
-                대도시무인이동체연구센터에서 사진측량 및 원격탐사 관련 프로젝트 수행
-              </p>
-            </li>
-
-            <li class="pl-6 relative">
-              <span class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-navy dark:bg-slate-400"></span>
-              <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums mb-1">2024.03.01 – 2024.12.31</div>
-              <h3 class="text-base font-bold text-navy dark:text-white">㈜이노팸 선임연구원</h3>
-              <p class="text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
-                항공정사영상 기반 변화탐지 프로젝트 수행
-              </p>
-            </li>
-          </ol>
+        <h3 class="section-subtitle">Research Interests</h3>
+        <div class="tag-cloud">
+          <span class="tag primary">GeoAI</span>
+          <span class="tag primary">Deep Learning</span>
+          <span class="tag primary">Photogrammetry</span>
+          <span class="tag primary">Computer Vision</span>
+          <span class="tag primary">Remote Sensing</span>
+          <span class="tag">Change Detection</span>
+          <span class="tag">Semantic Segmentation</span>
+          <span class="tag">Digital Map Updating</span>
+          <span class="tag">Wildfire Monitoring</span>
+          <span class="tag">Automated Georeferencing</span>
+          <span class="tag">Aerial Triangulation</span>
+          <span class="tag">3D Reconstruction</span>
+          <span class="tag">Multi-View Stereo</span>
+          <span class="tag">Multi-Sensor Fusion</span>
+          <span class="tag">Reference-based Positioning</span>
         </div>
       </section>
 
-      <!-- 학력 -->
-      <section class="section-break">
-        <div class="flex items-center justify-between border-b-2 border-navy dark:border-slate-700 pb-2.5 mb-5">
-          <h2 class="text-xl font-extrabold text-navy dark:text-white tracking-tight">학력</h2>
-          <span class="text-xs font-bold tracking-widest text-teal uppercase">Education</span>
-        </div>
-
-        <div class="print-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
-          <ol class="relative border-l-2 border-slate-200 dark:border-slate-700 ml-2.5 space-y-6">
-            <li class="pl-6 relative">
-              <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-navy dark:bg-teal ring-4 ring-navy/15 dark:ring-teal/20"></span>
-              <div class="text-xs font-bold text-teal dark:text-teal-light tabular-nums mb-1">2018.03 – 2025.02</div>
-              <h3 class="text-base font-bold text-navy dark:text-white">서울시립대학교 공간정보공학과 박사 (Ph.D.)</h3>
-              <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">센서 및 모델링 연구실 (지도교수: 이임평)</p>
-              <div class="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/70 rounded-lg p-2.5 border border-slate-100 dark:border-slate-700/70">
-                <span class="font-semibold text-navy dark:text-teal-light">학위논문:</span> 지상기준점 패치를 활용한 반복 정합 기반 드론 영상 자동 정밀 지오레퍼런싱
-              </div>
-            </li>
-
-            <li class="pl-6 relative">
-              <span class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-navy dark:bg-slate-400"></span>
-              <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums mb-1">2016.03 – 2018.02</div>
-              <h3 class="text-base font-bold text-navy dark:text-white">서울시립대학교 공간정보공학과 석사 (M.S.)</h3>
-              <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">센서 및 모델링 연구실 (지도교수: 이임평)</p>
-              <div class="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/70 rounded-lg p-2.5 border border-slate-100 dark:border-slate-700/70">
-                <span class="font-semibold text-navy dark:text-teal-light">학위논문:</span> UAV 기반 실시간 모니터링을 위한 고속 영상지도 생성
-              </div>
-            </li>
-
-            <li class="pl-6 relative">
-              <span class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-navy dark:bg-slate-400"></span>
-              <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums mb-1">2010.03 – 2016.02</div>
-              <h3 class="text-base font-bold text-navy dark:text-white">서울시립대학교 공간정보공학과 학사 (B.S.)</h3>
-            </li>
-          </ol>
-        </div>
-      </section>
-    </div>
-
-    <!-- 3. 강의 (Teaching) & 수상 (Awards) -->
-    <div id="teaching-awards" class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-2 gap-8">
-      
-      <!-- 강의 경력 -->
-      <section class="section-break">
-        <div class="flex items-center justify-between border-b-2 border-navy dark:border-slate-700 pb-2.5 mb-5">
-          <h2 class="text-xl font-extrabold text-navy dark:text-white tracking-tight">강의</h2>
-          <span class="text-xs font-bold tracking-widest text-teal uppercase">Teaching</span>
-        </div>
-
-        <div class="space-y-3">
-          <div class="print-card bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <div class="flex items-center gap-2">
-                <h3 class="font-bold text-navy dark:text-white text-sm sm:text-base">데이터융합 및 인공지능</h3>
-                <span class="px-2 py-0.5 text-[10px] font-bold rounded bg-teal/15 text-teal-dark dark:text-teal-light">대학원</span>
-              </div>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">서울시립대학교 대학원 (2학기)</p>
-            </div>
-            <span class="text-xs font-bold text-teal dark:text-teal-light tabular-nums shrink-0">2026.09 – 현재</span>
-          </div>
-
-          <div class="print-card bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <div class="flex items-center gap-2">
-                <h3 class="font-bold text-navy dark:text-white text-sm sm:text-base">사진측량학특론</h3>
-                <span class="px-2 py-0.5 text-[10px] font-bold rounded bg-teal/15 text-teal-dark dark:text-teal-light">대학원</span>
-              </div>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">서울시립대학교 대학원 (1학기)</p>
-            </div>
-            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums shrink-0">2026.03 – 2026.06</span>
-          </div>
-
-          <div class="print-card bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <div class="flex items-center gap-2">
-                <h3 class="font-bold text-navy dark:text-white text-sm sm:text-base">사진측량학</h3>
-                <span class="px-2 py-0.5 text-[10px] font-semibold rounded bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">학부</span>
-              </div>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">서울시립대학교 공간정보공학과 (2학년 2학기, 강사 등록 유지)</p>
-            </div>
-            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums shrink-0">2021.09 – 현재</span>
-          </div>
-
-          <div class="print-card bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <div class="flex items-center gap-2">
-                <h3 class="font-bold text-navy dark:text-white text-sm sm:text-base">컴퓨터 그래픽스</h3>
-                <span class="px-2 py-0.5 text-[10px] font-semibold rounded bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">학부</span>
-              </div>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">서울시립대학교 공간정보공학과 (2학년 1학기, 강사 등록 유지)</p>
-            </div>
-            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums shrink-0">2020.03 – 현재</span>
-          </div>
-        </div>
+      <!-- Recent News -->
+      <section class="section-block">
+        <h2 class="section-title">News</h2>
+        <ul class="news-list">
+          <li class="news-item">
+            <span class="news-date">2026.11</span>
+            <span><strong>대한공간정보학회 추계학술대회 우수논문상</strong> 수상 (드론 열화상 영상 기반 누적 화선의 구간별 관측 정보 생성)</span>
+          </li>
+          <li class="news-item">
+            <span class="news-date">2026.09</span>
+            <span>서울시립대학교 대학원 2026학년도 2학기 <strong>「데이터융합 및 인공지능」</strong> 강의 개설 및 출강</span>
+          </li>
+          <li class="news-item">
+            <span class="news-date">2026.07</span>
+            <span><strong>ISPRS 2026</strong> 국제학술대회 논문 5편 발표 및 게재 (건물·도로 변화탐지 및 산불 대응 고속 지오레퍼런싱)</span>
+          </li>
+          <li class="news-item">
+            <span class="news-date">2025.04</span>
+            <span><strong>㈜이노팸 책임연구원</strong> 부임 — GeoAI 기반 공간정보 변화탐지 및 객체추출 R&D 총괄</span>
+          </li>
+          <li class="news-item">
+            <span class="news-date">2025.02</span>
+            <span>서울시립대학교 대학원 공간정보공학과 <strong>공학박사 학위 취득</strong></span>
+          </li>
+        </ul>
       </section>
 
-      <!-- 수상 실적 -->
-      <section class="section-break">
-        <div class="flex items-center justify-between border-b-2 border-navy dark:border-slate-700 pb-2.5 mb-5">
-          <h2 class="text-xl font-extrabold text-navy dark:text-white tracking-tight">수상</h2>
-          <span class="text-xs font-bold tracking-widest text-teal uppercase">Awards</span>
-        </div>
-
-        <div class="space-y-3">
-          <div class="print-card bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
-            <div class="flex items-center justify-between gap-2 mb-1">
-              <span class="inline-flex items-center gap-1.5 text-sm font-bold text-navy dark:text-white">
-                <svg class="w-4 h-4 text-amber-500 shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
-                </svg>
-                <span>우수논문상</span>
-              </span>
-              <span class="text-xs font-bold text-teal dark:text-teal-light tabular-nums">2026.11.20</span>
+      <!-- Experience -->
+      <section class="section-block">
+        <h2 class="section-title">Experience</h2>
+        <ul class="timeline-list">
+          <li class="timeline-item">
+            <div class="timeline-header">
+              <span class="timeline-title">㈜이노팸 책임연구원</span>
+              <span class="timeline-period">2025.04.01 – 현재</span>
             </div>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              대한공간정보학회 추계학술대회 (드론 열화상 영상 기반 누적 화선의 구간별 관측 정보 생성)
-            </p>
-          </div>
-
-          <div class="print-card bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
-            <div class="flex items-center justify-between gap-2 mb-1">
-              <span class="inline-flex items-center gap-1.5 text-sm font-bold text-navy dark:text-white">
-                <svg class="w-4 h-4 text-amber-500 shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
-                </svg>
-                <span>우수논문상</span>
-              </span>
-              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">2022.05.20</span>
+            <div class="timeline-desc">GeoAI 기반 공간정보 변화탐지, 객체추출 및 영상 처리 프로젝트 총괄 및 핵심 알고리즘 개발</div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-header">
+              <span class="timeline-title">서울시립대학교 도시과학연구원 선임연구원</span>
+              <span class="timeline-period">2020.03.16 – 2025.03.31</span>
             </div>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              대한공간정보학회 (스테레오 영상정보를 이용한 지중매설관 3차원 모델 생성)
-            </p>
-          </div>
-
-          <div class="print-card bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
-            <div class="flex items-center justify-between gap-2 mb-1">
-              <span class="inline-flex items-center gap-1.5 text-sm font-bold text-navy dark:text-white">
-                <svg class="w-4 h-4 text-amber-500 shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
-                </svg>
-                <span>우수논문상</span>
-              </span>
-              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">2019.05.31</span>
+            <div class="timeline-desc">대도시무인이동체연구센터에서 사진측량, 드론 실시간 매핑 및 원격탐사 관련 국가 R&D 프로젝트 수행</div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-header">
+              <span class="timeline-title">㈜이노팸 선임연구원</span>
+              <span class="timeline-period">2024.03.01 – 2024.12.31</span>
             </div>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              대한공간정보학회 (망조정 기반 다중 차량 위치 결정을 위한 전방영상 내 차량 및 교통 시설물 탐지)
-            </p>
-          </div>
-        </div>
+            <div class="timeline-desc">항공정사영상 기반 변화탐지 프로젝트 수행</div>
+          </li>
+        </ul>
       </section>
-    </div>
 
-    <!-- 4. 인터랙티브 논문 & 학술대회 섹션 (Publications) -->
-    <section id="publications" class="scroll-mt-24">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-navy dark:border-slate-700 pb-2.5 mb-5">
-        <div class="flex items-center gap-2.5">
-          <h2 class="text-xl font-extrabold text-navy dark:text-white tracking-tight">논문 및 학술대회</h2>
-          <span id="pubVisibleCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-teal/15 text-teal-dark dark:text-teal-light">42편 표시 중</span>
-        </div>
-        <span class="text-xs font-bold tracking-widest text-teal uppercase">Publications &amp; Proceedings</span>
-      </div>
-
-      <!-- 필터 & 검색 컨트롤 패널 (인쇄 시 숨김) -->
-      <div class="no-print bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm mb-5 space-y-4">
-        <!-- 구분 탭 버튼 -->
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div id="pubCategoryTabs" class="flex flex-wrap gap-1.5">
-            <button type="button" data-cat="all" class="pub-tab active px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-navy text-white dark:bg-teal transition-colors">
-              전체 (42)
-            </button>
-            <button type="button" data-cat="journal" class="pub-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition-colors">
-              학술지 논문 (8)
-            </button>
-            <button type="button" data-cat="intl-conf" class="pub-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition-colors">
-              국제 학술대회 / ISPRS (9)
-            </button>
-            <button type="button" data-cat="dom-conf" class="pub-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition-colors">
-              국내 학술대회 (25)
-            </button>
-          </div>
-
-          <!-- 실시간 검색창 -->
-          <div class="relative w-full sm:w-64">
-            <input id="pubSearchInput" type="text" placeholder="논문 제목, 저자, 학회명 검색..."
-              class="w-full pl-9 pr-3 py-1.5 rounded-lg text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-teal" />
-            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-          </div>
-        </div>
-
-        <!-- 주제 키워드 필터 -->
-        <div class="flex flex-wrap items-center gap-1.5 pt-3 border-t border-slate-100 dark:border-slate-800">
-          <span class="text-xs font-semibold text-slate-400 mr-1">주제 필터:</span>
-          <button type="button" data-tag="all" class="pub-tag active px-2.5 py-1 rounded-full text-xs font-semibold bg-teal text-white transition-colors">#전체</button>
-          <button type="button" data-tag="GeoAI/변화탐지" class="pub-tag px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 transition-colors">#GeoAI/변화탐지</button>
-          <button type="button" data-tag="산불/재난" class="pub-tag px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 transition-colors">#산불/재난</button>
-          <button type="button" data-tag="지오레퍼런싱/드론" class="pub-tag px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 transition-colors">#지오레퍼런싱/드론</button>
-          <button type="button" data-tag="3D복원/SLAM" class="pub-tag px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 transition-colors">#3D복원/SLAM</button>
-          <button type="button" data-tag="LiDAR/시뮬레이션" class="pub-tag px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 transition-colors">#LiDAR/시뮬레이션</button>
-        </div>
-      </div>
-
-      <!-- 동적 렌더링 논문 리스트 -->
-      <div id="publicationsContainer" class="space-y-2.5"></div>
-    </section>
-
-    <!-- 5. 프로젝트 참여 (Projects) -->
-    <section id="projects" class="scroll-mt-24">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-navy dark:border-slate-700 pb-2.5 mb-5">
-        <div class="flex items-center gap-2.5">
-          <h2 class="text-xl font-extrabold text-navy dark:text-white tracking-tight">프로젝트 참여</h2>
-          <span id="projVisibleCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-teal/15 text-teal-dark dark:text-teal-light">20건 표시 중</span>
-        </div>
-        <span class="text-xs font-bold tracking-widest text-teal uppercase">Research Projects</span>
-      </div>
-
-      <!-- 프로젝트 필터 및 검색 (인쇄 시 숨김) -->
-      <div class="no-print bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div id="projPeriodFilters" class="flex flex-wrap gap-1.5">
-          <button type="button" data-period="all" class="proj-filter active px-3 py-1.5 rounded-lg text-xs font-bold bg-navy text-white dark:bg-teal transition-colors">전체 (20)</button>
-          <button type="button" data-period="2021-2025" class="proj-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 transition-colors">2021 – 2025</button>
-          <button type="button" data-period="2019-2020" class="proj-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 transition-colors">2019 – 2020</button>
-          <button type="button" data-period="2016-2018" class="proj-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 transition-colors">2016 – 2018</button>
-        </div>
-
-        <div class="relative w-full sm:w-64">
-          <input id="projSearchInput" type="text" placeholder="과제명 또는 발주기관 검색..."
-            class="w-full pl-9 pr-3 py-1.5 rounded-lg text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-teal" />
-          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-        </div>
-      </div>
-
-      <!-- 동적 렌더링 프로젝트 리스트 -->
-      <div id="projectsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-    </section>
-
-  </main>
-
-  <!-- 푸터 -->
-  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 mt-12">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
-      <div>© 2026 Jangwoo Cheon, Ph.D. · ㈜이노팸 책임연구원</div>
-      <div class="flex items-center gap-4">
-        <span>cjw@innopam.com</span>
-        <span class="no-print">·</span>
-        <a href="#top" class="no-print hover:text-teal font-medium">맨 위로 ↑</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- 토스트 알림 컨테이너 -->
-  <div id="toastContainer" class="no-print fixed bottom-5 right-5 z-50 pointer-events-none"></div>
-
-  <!-- =====================================================================
-       데이터 관리 영역 (추후 논문 및 프로젝트 추가 시 아래 배열만 수정하세요)
-       ===================================================================== -->
-  <script>
-    /**
-     * 1. 논문 및 학술대회 데이터 배열 (총 42편: 학술지 8편 + 학술대회 34편)
-     * - category: 'journal' (학술지) | 'intl-conf' (국제 학술대회/ISPRS) | 'dom-conf' (국내 학술대회)
-     * - tag: 'GeoAI/변화탐지' | '산불/재난' | '지오레퍼런싱/드론' | '3D복원/SLAM' | 'LiDAR/시뮬레이션'
-     * - 새 논문 추가 시 맨 위에 객체 하나만 복사해 붙여넣으면 자동 번호 매김 및 필터링됩니다.
-     */
-    const publicationsData = [
-      // --- 학술지 논문 (Journal Publications, 8편) ---
-      {
-        category: 'journal',
-        year: 2026,
-        tag: 'GeoAI/변화탐지',
-        citation: 'Lee, J., Lee, C., Lee, I., An, B. N., Cheon, J., & Lee, I. (2026). Road Change Detection Using Maps and Aerial Imagery for Digital Map Updating. Korean Journal of Remote Sensing, 42(2), 229-246.'
-      },
-      {
-        category: 'journal',
-        year: 2025,
-        tag: 'GeoAI/변화탐지',
-        citation: 'Lee, C., Lee, I., Cheon, J., An, B. N., Lee, J., & Lee, I. (2025). Building Segmentation Refinement via Local Rank-Based Calibration and Graph Cut. Korean Journal of Remote Sensing, 41(5), 813-828.'
-      },
-      {
-        category: 'journal',
-        year: 2025,
-        tag: 'GeoAI/변화탐지',
-        citation: 'Lee, I., Lee, C., Cheon, J., An, B. N., Lee, D., & Lee, I. (2025). Automatic Verification of Building Depiction Errors in National Digital Maps via Context- and Boundary-Aware Segmentation. Korean Journal of Remote Sensing, 41(5), 749-767.'
-      },
-      {
-        category: 'journal',
-        year: 2024,
-        tag: '지오레퍼런싱/드론',
-        citation: '천장우, & 이임평. (2024). 지상기준점 패치 기반 드론 영상 자동 지오레퍼런싱. 대한원격탐사학회지, 40(6), 1005-1017.'
-      },
-      {
-        category: 'journal',
-        year: 2022,
-        tag: '3D복원/SLAM',
-        citation: '천장우, & 이임평. (2022). 스테레오 영상과 기준데이터를 활용한 관로형 지하시설물 3차원 형상 복원. 대한원격탐사학회지, 38(6), 1515-1526.'
-      },
-      {
-        category: 'journal',
-        year: 2021,
-        tag: '3D복원/SLAM',
-        citation: '유병현, 천장우, 이철희, 이임평, 이장근, & 강재모. (2021). 영상정보 기반 지하매설관 정밀 위치조사 기술 소개. 한국지반환경공학회 논문집, 22(12), 51-57.'
-      },
-      {
-        category: 'journal',
-        year: 2021,
-        tag: 'LiDAR/시뮬레이션',
-        citation: '이규석, 천장우, & 이임평. (2021). 차량용 회전식 다채널 라이다의 정밀 시뮬레이터 개발과 검증. 대한공간정보학회지, 29(4), 3-13.'
-      },
-      {
-        category: 'journal',
-        year: 2018,
-        tag: '산불/재난',
-        citation: '천장우, 최경아, & 이임평. (2018). 실시간 재난 모니터링을 위한 무인항공기 기반 지도생성 및 가시화 시스템 구축. 대한원격탐사학회지, 34(2), 407-418.'
-      },
-
-      // --- 국내외 학술대회 (Conference Proceedings, 34편: 국제 9편 + 국내 25편) ---
-      {
-        category: 'dom-conf',
-        year: 2026,
-        tag: '산불/재난',
-        citation: '천장우, 이임평. (2026). 드론 열화상 영상 기반 누적 화선의 구간별 관측 정보 생성. 대한공간정보학회 추계학술대회.'
-      },
-      {
-        category: 'intl-conf',
-        year: 2026,
-        tag: 'GeoAI/변화탐지',
-        citation: 'Yoon, Y., Cheon, J., Kim, H., & Lee, I. (2026). Hie-DinoMamba: Hierarchical DINOv3 and Mamba Architecture for Multi-Class Building Change Detection. ISPRS Annals of the Photogrammetry, Remote Sensing and Spatial Information Sciences, XI-3, 601-608.'
-      },
-      {
-        category: 'intl-conf',
-        year: 2026,
-        tag: '산불/재난',
-        citation: 'Kim, S., Oh, J., Cheon, J., & Lee, I. (2026). Rapid Georeferencing of Sensor-Limited Helicopter Imagery for Wildfire Response. The International Archives of the Photogrammetry, Remote Sensing and Spatial Information Sciences, XLIX-B3, 1395-1402.'
-      },
-      {
-        category: 'intl-conf',
-        year: 2026,
-        tag: 'GeoAI/변화탐지',
-        citation: 'Lee, C., Lee, I., Cheon, J., An, B. N., Lee, J., & Lee, I. (2026). A Local Rank-Based Calibration and Graph-Cut Refinement Framework for Building Change Detection. ISPRS Annals of the Photogrammetry, Remote Sensing and Spatial Information Sciences, XI-4, 95-101.'
-      },
-      {
-        category: 'intl-conf',
-        year: 2026,
-        tag: 'GeoAI/변화탐지',
-        citation: 'Lee, I., Lee, C., Cheon, J., An, B. N., Lee, J., & Lee, I. (2026). Automated Geometric Correction of OpenStreetMap Buildings via Context- and Boundary-Aware Segmentation. The International Archives of the Photogrammetry, Remote Sensing and Spatial Information Sciences, XLIX-B4, 151-158.'
-      },
-      {
-        category: 'intl-conf',
-        year: 2026,
-        tag: 'GeoAI/변화탐지',
-        citation: 'Lee, J., Lee, C., Cheon, J., An, B. N., Lee, I., & Lee, I. (2026). Road Change Detection for Map Updating Using Geometric Boundary Deviation Between Digital Maps and Aerial Segmentation Results. The International Archives of the Photogrammetry, Remote Sensing and Spatial Information Sciences, XLIX-B4, 159-165.'
-      },
-      {
-        category: 'dom-conf',
-        year: 2025,
-        tag: '산불/재난',
-        citation: '김선규, 오정효, 천장우, 이임평. (2025). 해양 수색 구조를 위한 멀티모달 대형언어모델 기반 조난 선박 식별. 대한공간정보학회 학술대회, 45-48.'
-      },
-      {
-        category: 'dom-conf',
-        year: 2025,
-        tag: 'GeoAI/변화탐지',
-        citation: '이총, 이인혁, 이동언, BUI NGOC AN, 천장우, 김휘영, 이임평. (2025). 수치지도의 건물 속성정보를 활용한 항공영상 기반 건물 분할 성능평가. 대한공간정보학회 학술대회.'
-      },
-      {
-        category: 'dom-conf',
-        year: 2025,
-        tag: 'GeoAI/변화탐지',
-        citation: '이인혁, 이총, 이동언, BUI NGOC AN, 천장우, 김휘영, 이임평. (2025). Segformer와 FastSAM 기반 수치지도 검증을 위한 건물 경계 정밀 추출. 대한공간정보학회 학술대회, 46-49.'
-      },
-      {
-        category: 'dom-conf',
-        year: 2025,
-        tag: 'GeoAI/변화탐지',
-        citation: '이총, 이인혁, 이동언, BUI NGOC AN, 천장우, 김휘영, 이임평. (2025). 변화 유형별 건물 탐지 오류 분석을 통한 변화탐지 성능 영향 평가. 대한공간정보학회 학술대회, 75-78.'
-      },
-      {
-        category: 'dom-conf',
-        year: 2025,
-        tag: '산불/재난',
-        citation: '천장우, 이임평. (2025). 다중 플랫폼 화선 관측 기반 통합 화선 생성 방법.'
-      },
-      {
-        category: 'dom-conf',
-        year: 2025,
-        tag: '산불/재난',
-        citation: '박민아, 천장우, 이임평. (2025). 드론 열적외선 영상을 이용한 산불 화선 자동 탐지 및 지오레퍼런싱 기법 연구.'
-      },
-      {
-        category: 'intl-conf',
-        year: 2025,
-        tag: 'GeoAI/변화탐지',
-        citation: 'Ngoc An Bui, Jangwoo Cheon, Inhyuk Lee, Chong Lee, Juhee Lee, Impyeong Lee. (2025). PROMPTABLE BUILDING SEGMENTATION WITH THE SEGMENT ANYTHING MODEL.'
-      },
-      {
-        category: 'intl-conf',
-        year: 2025,
-        tag: 'GeoAI/변화탐지',
-        citation: 'Inhyeok Lee, Chong Lee, Jangwoo Cheon, BUI NGOC AN, Hwiyoung Kim, Impyeong Lee. (2025). AUTOMATED TRAINING DATA GENERATION FOR BUILDING CHANGE DETECTION USING MULTI-TEMPORAL DIGITAL MAPS AND ORTHOPHOTOS.'
-      },
-      {
-        category: 'dom-conf',
-        year: 2024,
-        tag: '3D복원/SLAM',
-        citation: '고대영, 김선규, 천장우, & 이임평. (2024). 순찰로봇을 위한 모바일 매핑 시스템 캘리브레이션. 대한공간정보학회 학술대회, 61-62.'
-      },
-      {
-        category: 'dom-conf',
-        year: 2024,
-        tag: 'GeoAI/변화탐지',
-        citation: 'AN, B. N., Cheon, J., Kim, H., Lee, I., Lee, C., Lee, J., & Lee, I. (2024). Building Extraction from High Resolution Aerial Imagery: Issue to Discuss about Data and Ground Truth. 대한공간정보학회 학술대회, 157-159.'
-      },
-      {
-        category: 'dom-conf',
-        year: 2024,
-        tag: 'GeoAI/변화탐지',
-        citation: '이인혁, 천장우, 김휘영, & 이임평. (2024). 파운데이션 모델을 이용한 항공사진 건물 의미론적 분할. 대한공간정보학회 학술대회, 191-194.'
-      },
-      {
-        category: 'dom-conf',
-        year: 2024,
-        tag: 'GeoAI/변화탐지',
-        citation: '이인혁, 이총, 천장우, 이주희, 김휘영, & 이임평. (2024). 다시점 수치지도를 활용한 건물 변화 탐지용 Ground Truth 생성. 대한공간정보학회 학술대회, 194-195.'
-      },
-      {
-        category: 'dom-conf',
-        year: 2022,
-        tag: '3D복원/SLAM',
-        citation: '천장우, & 이임평. (2022). 내부 스테레오 동영상을 활용한 지중매설관 3차원 매핑. 대한토목학회 학술대회, 6-7.'
-      },
-      {
-        category: 'dom-conf',
-        year: 2022,
-        tag: '3D복원/SLAM',
-        citation: '천장우, & 이임평. (2022). 스테레오 영상정보를 이용한 지중매설관 3차원 모델 생성. 대한공간정보학회 학술대회, 245-246.'
-      },
-      {
-        category: 'dom-conf',
-        year: 2021,
-        tag: 'LiDAR/시뮬레이션',
-        citation: '박태연, 이규석, 천장우, & 이임평. (2021). 강우 효과를 고려한 라이다 센서 시뮬레이션. 한국통신학회 학술대회논문집, 518-519.'
-      },
-      {
-        category: 'intl-conf',
-        year: 2020,
-        tag: 'LiDAR/시뮬레이션',
-        citation: 'Lee, G., Cheon, J., & Lee, I. (2020). Validation of LIDAR calibration using a LIDAR simulator. The International Archives of the Photogrammetry, Remote Sensing and Spatial Information Sciences, 43, 39-44.'
-      },
-      {
-        category: 'intl-conf',
-        year: 2020,
-        tag: '지오레퍼런싱/드론',
-        citation: 'Chung, J., Kim, H., Cheon, J., & Lee, I. (2020). Improving smartphone position and attitude for geospatial augmented reality applications. The International Archives of the Photogrammetry, Remote Sensing and Spatial Information Sciences, 43, 559-565.'
-      },
-      {
-        category: 'dom-conf',
-        year: 2020,
-        tag: 'LiDAR/시뮬레이션',
-        citation: '이규석, 천장우, & 이임평. (2020). 차량용 라이다 모델링과 시뮬레이션. 한국통신학회 학술대회논문집, 343-344.'
-      },
-      {
-        category: 'dom-conf',
-        year: 2019,
-        tag: '지오레퍼런싱/드론',
-        citation: '천장우, 와엘, 오마르, & 이임평. (2019). 망조정 기반 다중 차량 위치 결정을 위한 전방영상 내 차량 및 교통 시설물 탐지. 대한공간정보학회 학술대회, 140-141.'
-      },
-      {
-        category: 'dom-conf',
-        year: 2019,
-        tag: 'LiDAR/시뮬레이션',
-        citation: '천장우, 이규석, & 이임평. (2019). 비정형 자율주행 시뮬레이터를 위한 고정밀 라이다 에뮬레이터 개발. 대한전자공학회 학술대회, 914-916.'
-      },
-      {
-        category: 'dom-conf',
-        year: 2019,
-        tag: '지오레퍼런싱/드론',
-        citation: '김휘영, 정진우, 천장우, & 이임평. (2019). 증강현실 기반 지적정보 서비스 개발을 위한 모바일 기기의 위치 결정. 대한공간정보학회 학술대회, 53-54.'
-      },
-      {
-        category: 'dom-conf',
-        year: 2019,
-        tag: '지오레퍼런싱/드론',
-        citation: '정진우, 김휘영, 천장우, & 이임평. (2019). 증강현실 기반 지적정보 표출을 위한 위치/자세 결정. 대한공간정보학회 학술대회, 81-84.'
-      },
-      {
-        category: 'dom-conf',
-        year: 2019,
-        tag: 'LiDAR/시뮬레이션',
-        citation: '이규석, 천장우, & 이임평. (2019). 자율주행 시뮬레이터를 위한 라이다 정밀 모델링. 대한공간정보학회 학술대회, 119-120.'
-      },
-      {
-        category: 'dom-conf',
-        year: 2019,
-        tag: '지오레퍼런싱/드론',
-        citation: '함상우, 천장우, 김휘영, 오연곤, 전일서, 최경아, & 이임평. (2019). 해양 감시를 위한 소형 드론 기반 실시간 매핑 시스템 구현. 대한공간정보학회 학술대회, 129-131.'
-      },
-      {
-        category: 'intl-conf',
-        year: 2019,
-        tag: '지오레퍼런싱/드론',
-        citation: 'Jeon, I., Ham, S., Cheon, J., Klimkowska, A. M., Kim, H., Choi, K., & Lee, I. (2019). A real-time drone mapping platform for marine surveillance. The International Archives of the Photogrammetry, Remote Sensing and Spatial Information Sciences, 42, 385-391.'
-      },
-      {
-        category: 'dom-conf',
-        year: 2017,
-        tag: '지오레퍼런싱/드론',
-        citation: '천장우, 최경아, & 이임평. (2017). 무인항공기 기반 실시간 자동 매핑 시스템 정확도 평가. 대한공간정보학회 학술대회, 17-18.'
-      },
-      {
-        category: 'dom-conf',
-        year: 2016,
-        tag: '지오레퍼런싱/드론',
-        citation: '천장우, 최경아, & 이임평. (2016). 긴급 의사 결정을 위한 멀티센서 무인기 기반 실시간 자동 매핑 시스템. 대한공간정보학회 학술대회, 213-214.'
-      },
-      {
-        category: 'intl-conf',
-        year: 2016,
-        tag: '지오레퍼런싱/드론',
-        citation: 'Choi, K., Cheon, J. W., Kim, H. Y., & Lee, I. (2016). An automatic UAV mapping system for supporting UN (United Nations) field operations. The International Archives of the Photogrammetry, Remote Sensing and Spatial Information Sciences, 41, 85-90.'
-      }
-    ];
-
-    /**
-     * 2. 연구 프로젝트 참여 데이터 배열 (총 20건)
-     * - 신규 프로젝트 추가 시 맨 위에 객체 하나만 추가하면 자동 반영됩니다.
-     */
-    const projectsData = [
-      { period: '2024.03.01 – 2025.12.31', bucket: '2021-2025', title: '디지털 국토정보 구축 효율화를 위한 다차원/다시점 공간데이터 기반 국토정보 변화인식 및 자동갱신 기술개발', agency: '국토교통과학기술진흥원' },
-      { period: '2022.05.06 – 2022.11.30', bucket: '2021-2025', title: '지중 매설관 3차원 영상정보 획득 및 선형 추적 성능 분석 용역', agency: '한국건설기술연구원' },
-      { period: '2022.04.01 – 2024.12.31', bucket: '2021-2025', title: 'AI기반 해양수색구조 의사결정지원시스템 개발', agency: '해양수산부' },
-      { period: '2021.04.01 – 2023.12.31', bucket: '2021-2025', title: '해양오염사고 현장탐색자료를 활용한 오염정보 자동생성 및 표출기술 개발', agency: '해양수산부' },
-      { period: '2020.09.01 – 2021.08.31', bucket: '2019-2020', title: 'GeoAI와 공간영상 빅데이터 기반 도시 변화탐지 플랫폼 구축 기술', agency: '서울특별시' },
-      { period: '2020.05.28 – 2023.12.31', bucket: '2019-2020', title: '위성연계 접경수역 선박 모니터링 및 분포 예측 체계 개발', agency: '해양수산부' },
-      { period: '2019.09.20 – 2020.02.16', bucket: '2019-2020', title: '수중영상정보의 정합 및 시각화 기술 개발 학술용역', agency: '한국수자원공사' },
-      { period: '2019.04.01 – 2021.12.31', bucket: '2019-2020', title: '인지, 판단, 제어 알고리즘 검증 시뮬레이션 및 데이터셋 생성용 SW기술개발', agency: '과학기술정보통신부' },
-      { period: '2018.12.01 – 2019.11.30', bucket: '2016-2018', title: '디지털트윈 기반 도시재생 지원 플랫폼 개발', agency: '서울경제진흥원' },
-      { period: '2018.11.23 – 2019.09.22', bucket: '2016-2018', title: 'A-GNSS 위치정확도 및 영상기반 실시간영상 지오코딩 기술개발을 통한 증강현실 기반 지적정보 표출 연구', agency: '한국국토정보공사 공간정보연구원' },
-      { period: '2018.08.09 – 2018.12.10', bucket: '2016-2018', title: '해양분야 경비 및 수색구조, 해양오염 감사', agency: '항공안전기술원' },
-      { period: '2018.08.01 – 2019.02.28', bucket: '2016-2018', title: '4차 산업혁명을 선도하는 드론 SW 개발 전문가 과정', agency: '과학기술정보통신부' },
-      { period: '2017.11.07 – 2017.12.25', bucket: '2016-2018', title: '치안현장에 드론 활용을 위한 경찰항공 운영규칙 정비 연구', agency: '경찰청' },
-      { period: '2017.11.01 – 2018.02.22', bucket: '2016-2018', title: '스마트아이(항공영상)를 위한 환경변화에 적응적인 실시간 영상개선 알고리즘 연구', agency: '미래창조과학부' },
-      { period: '2017.03.01 – 2020.02.29', bucket: '2016-2018', title: '공간정보/다중센서 융합과 V2X 기반 네트워크 조정을 통한 다중 차량의 위치를 동시/정밀 결정하는 기술 개발', agency: '한국연구재단' },
-      { period: '2016.08.01 – 2016.12.31', bucket: '2016-2018', title: '드론을 이용한 공간정보 실증 및 활용 용역', agency: '서울시' },
-      { period: '2016.02.14 – 2018.12.31', bucket: '2016-2018', title: '오픈소스 뉴미디어 공간정보 콘텐츠 생성 기술개발', agency: '국토교통과학기술진흥원' },
-      { period: '2016.01.01 – 2020.03.15', bucket: '2016-2018', title: '국가해양영토 광역 감시망 구축 기반연구(무인항공기 해양감시시스템 개발)', agency: '해양수산과학기술진흥원' },
-      { period: '2016.01.01 – 2016.05.31', bucket: '2016-2018', title: '도로속성정보와 영상센서, 레이더 정보를 융합하여 차간거리제어, 차선유지제어, 커브사고방지 기능을 개선한 통합 운전지원시스템 개발', agency: '한국산업기술평가관리원' },
-      { period: '2016.01.01 – 2018.02.22', bucket: '2016-2018', title: '수변구조물 피해영상 처리 기술 개발', agency: '국토교통과학기술진흥원' }
-    ];
-
-    // =====================================================================
-    // UI 렌더링 및 인터랙션 로직
-    // =====================================================================
-    let currentPubCat = 'all';
-    let currentPubTag = 'all';
-    let currentPubQuery = '';
-
-    let currentProjPeriod = 'all';
-    let currentProjQuery = '';
-
-    // 본인 이름 하이라이트 처리 함수
-    function highlightAuthor(text) {
-      return text.replace(/(천장우|Jangwoo Cheon|Cheon, J\. W\.|Cheon, J\.)/g, '<span class="author-highlight">$1</span>');
-    }
-
-    // 카테고리 배지 라벨 반환
-    function getCategoryBadge(cat) {
-      if (cat === 'journal') {
-        return '<span class="px-2 py-0.5 text-[10px] font-bold rounded bg-navy text-white dark:bg-teal">학술지</span>';
-      } else if (cat === 'intl-conf') {
-        return '<span class="px-2 py-0.5 text-[10px] font-bold rounded bg-teal/15 text-teal-dark dark:bg-teal/20 dark:text-teal-light border border-teal/30">국제학술대회</span>';
-      } else {
-        return '<span class="px-2 py-0.5 text-[10px] font-semibold rounded bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">국내학술대회</span>';
-      }
-    }
-
-    // 논문 목록 렌더링
-    function renderPublications() {
-      const container = document.getElementById('publicationsContainer');
-      const countBadge = document.getElementById('pubVisibleCountBadge');
-      const q = currentPubQuery.trim().toLowerCase();
-
-      const filtered = publicationsData.filter(item => {
-        const matchCat = currentPubCat === 'all' || item.category === currentPubCat;
-        const matchTag = currentPubTag === 'all' || item.tag === currentPubTag;
-        const matchQuery = !q || item.citation.toLowerCase().includes(q) || String(item.year).includes(q) || item.tag.toLowerCase().includes(q);
-        return matchCat && matchTag && matchQuery;
-      });
-
-      countBadge.textContent = `${filtered.length}편 표시 중`;
-
-      if (filtered.length === 0) {
-        container.innerHTML = `
-          <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-8 text-center text-sm text-slate-500 dark:text-slate-400">
-            조건에 일치하는 논문 또는 학술대회 발표 실적이 없습니다.
-          </div>`;
-        return;
-      }
-
-      container.innerHTML = filtered.map((item, idx) => `
-        <article class="print-card bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 sm:p-4 shadow-2xs hover:border-teal/50 transition-colors flex items-start gap-3">
-          <div class="shrink-0 w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 text-navy dark:text-teal-light font-bold text-xs flex items-center justify-center tabular-nums mt-0.5">
-            ${idx + 1}
-          </div>
-          <div class="flex-1 min-w-0">
-            <div class="no-print flex flex-wrap items-center gap-1.5 mb-1.5">
-              ${getCategoryBadge(item.category)}
-              <span class="text-xs font-bold text-teal dark:text-teal-light tabular-nums">${item.year}</span>
-              <span class="text-[11px] text-slate-400 dark:text-slate-500">#${item.tag}</span>
+      <!-- Education -->
+      <section class="section-block">
+        <h2 class="section-title">Education</h2>
+        <ul class="timeline-list">
+          <li class="timeline-item">
+            <div class="timeline-header">
+              <span class="timeline-title">서울시립대학교 대학원 공간정보공학과 — 공학박사 (Ph.D.)</span>
+              <span class="timeline-period">2018.03 – 2025.02</span>
             </div>
-            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
-              ${highlightAuthor(item.citation)}
-            </p>
-          </div>
-        </article>
-      `).join('');
-    }
-
-    // 프로젝트 목록 렌더링
-    function renderProjects() {
-      const container = document.getElementById('projectsContainer');
-      const countBadge = document.getElementById('projVisibleCountBadge');
-      const q = currentProjQuery.trim().toLowerCase();
-
-      const filtered = projectsData.filter(item => {
-        const matchPeriod = currentProjPeriod === 'all' || item.bucket === currentProjPeriod;
-        const matchQuery = !q || item.title.toLowerCase().includes(q) || item.agency.toLowerCase().includes(q) || item.period.includes(q);
-        return matchPeriod && matchQuery;
-      });
-
-      countBadge.textContent = `${filtered.length}건 표시 중`;
-
-      if (filtered.length === 0) {
-        container.innerHTML = `
-          <div class="col-span-full bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-8 text-center text-sm text-slate-500 dark:text-slate-400">
-            조건에 일치하는 연구 프로젝트가 없습니다.
-          </div>`;
-        return;
-      }
-
-      container.innerHTML = filtered.map(item => `
-        <article class="print-card bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-2xs hover:border-teal/50 transition-colors flex flex-col justify-between gap-2.5">
-          <h3 class="text-xs sm:text-sm font-bold text-navy dark:text-slate-100 leading-snug">
-            ${item.title}
-          </h3>
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
-            <span class="font-semibold text-teal dark:text-teal-light">${item.agency}</span>
-            <span class="text-slate-500 dark:text-slate-400 tabular-nums">${item.period}</span>
-          </div>
-        </article>
-      `).join('');
-    }
-
-    // 토스트 알림 표시
-    function showToast(message) {
-      const container = document.getElementById('toastContainer');
-      const toast = document.createElement('div');
-      toast.className = 'toast-animate bg-navy dark:bg-teal text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg border border-white/10';
-      toast.textContent = message;
-      container.innerHTML = '';
-      container.appendChild(toast);
-    }
-
-    // 인쇄 전 필터 초기화 후 PDF/인쇄 창 호출
-    function prepareAndPrint() {
-      const wasFiltered = currentPubCat !== 'all' || currentPubTag !== 'all' || currentPubQuery !== '' || currentProjPeriod !== 'all' || currentProjQuery !== '';
-      if (wasFiltered) {
-        currentPubCat = 'all';
-        currentPubTag = 'all';
-        currentPubQuery = '';
-        currentProjPeriod = 'all';
-        currentProjQuery = '';
-        document.getElementById('pubSearchInput').value = '';
-        document.getElementById('projSearchInput').value = '';
-        syncFilterButtonStyles();
-        renderPublications();
-        renderProjects();
-      }
-      window.print();
-    }
-
-    // 필터 버튼 활성 스타일 동기화
-    function syncFilterButtonStyles() {
-      document.querySelectorAll('.pub-tab').forEach(btn => {
-        const isActive = btn.dataset.cat === currentPubCat;
-        btn.className = isActive
-          ? 'pub-tab active px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-navy text-white dark:bg-teal transition-colors'
-          : 'pub-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition-colors';
-      });
-
-      document.querySelectorAll('.pub-tag').forEach(btn => {
-        const isActive = btn.dataset.tag === currentPubTag;
-        btn.className = isActive
-          ? 'pub-tag active px-2.5 py-1 rounded-full text-xs font-semibold bg-teal text-white transition-colors'
-          : 'pub-tag px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 transition-colors';
-      });
-
-      document.querySelectorAll('.proj-filter').forEach(btn => {
-        const isActive = btn.dataset.period === currentProjPeriod;
-        btn.className = isActive
-          ? 'proj-filter active px-3 py-1.5 rounded-lg text-xs font-bold bg-navy text-white dark:bg-teal transition-colors'
-          : 'proj-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 transition-colors';
-      });
-    }
-
-    // 초기화 및 이벤트 바인딩
-    document.addEventListener('DOMContentLoaded', () => {
-      // 시스템 테마 또는 저장된 테마 적용
-      const savedTheme = localStorage.getItem('cv-theme');
-      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-        document.documentElement.classList.add('dark');
-      }
-
-      // 다크모드 토글
-      document.getElementById('themeToggleBtn').addEventListener('click', () => {
-        const isDark = document.documentElement.classList.toggle('dark');
-        localStorage.setItem('cv-theme', isDark ? 'dark' : 'light');
-      });
-
-      // 이메일 복사 (iFrame 호환 execCommand 우선 적용)
-      document.getElementById('copyEmailBtn').addEventListener('click', () => {
-        const email = 'cjw@innopam.com';
-        const tempInput = document.createElement('input');
-        tempInput.value = email;
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        try {
-          document.execCommand('copy');
-          showToast('이메일 주소(cjw@innopam.com)가 복사되었습니다.');
-        } catch (err) {
-          showToast('이메일: cjw@innopam.com');
-        }
-        document.body.removeChild(tempInput);
-      });
-
-      // 논문 카테고리 탭 이벤트
-      document.querySelectorAll('.pub-tab').forEach(btn => {
-        btn.addEventListener('click', () => {
-          currentPubCat = btn.dataset.cat;
-          syncFilterButtonStyles();
-          renderPublications();
-        });
-      });
-
-      // 논문 주제 태그 이벤트
-      document.querySelectorAll('.pub-tag').forEach(btn => {
-        btn.addEventListener('click', () => {
-          currentPubTag = btn.dataset.tag;
-          syncFilterButtonStyles();
-          renderPublications();
-        });
-      });
-
-      // 논문 실시간 검색
-      document.getElementById('pubSearchInput').addEventListener('input', (e) => {
-        currentPubQuery = e.target.value;
-        renderPublications();
-      });
-
-      // 프로젝트 기간 필터 이벤트
-      document.querySelectorAll('.proj-filter').forEach(btn => {
-        btn.addEventListener('click', () => {
-          currentProjPeriod = btn.dataset.period;
-          syncFilterButtonStyles();
-          renderProjects();
-        });
-      });
-
-      // 프로젝트 실시간 검색
-      document.getElementById('projSearchInput').addEventListener('input', (e) => {
-        currentProjQuery = e.target.value;
-        renderProjects();
-      });
-
-      // 초기 렌더링
-      renderPublications();
-      renderProjects();
-    });
-  </script>
+            <div class="timeline-desc">센서 및 모델링 연구실 (지도교수: 이임평)<br>학위논문: 지상기준점 패치를 활용한 반복 정합 기반 드론 영상 자동 정밀 지오레퍼런싱</div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-header">
+              <span class="timeline-title">서울시립대학교 대학원 공간정보공학과 — 공학석사 (M.S.)</span>
+              <span class="timeline-period">2016.03 – 2018.02</span>
+            </div>
+            <div class="timeline-desc">센서 및 모델링 연구실 (지도교수: 이임평)<br>학위논문: UAV 기반 실시간 모니터링을 위한 고속 영상지도 생성</div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-header">
+              <span class="timeline-title">서울시립대학교 공간정보공학과 — 공학사 (B.S.)</span>
+              <span class="timeline-period">2010.03 – 2016.02</span>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+  <script src="assets/js/site.js"></script>
+  <script>renderLayout('about');</script>
 </body>
 </html>
