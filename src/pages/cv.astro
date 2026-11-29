@@ -1,6 +1,6 @@
 ---
 // CV 전체 한 장 — 화면에서 보거나, 인쇄하거나, 배포 때 자동으로 만들어지는 /cv.pdf 로 내려받음
-// 순서: 학력 → 경력 → 연구과제 → 논문 → 지식재산권·공인 검증 → 수상 → 강의 → 학술 활동 → 기술 역량
+// 순서: 학력 → 경력 → 연구과제 → 자체 프로젝트 → 논문 → 지식재산권·공인 검증 → 수상 → 강의 → 특강·교육 → 학술 활동 → 기술 역량
 import BaseLayout from '../layouts/BaseLayout.astro';
 import {
   getAchievements,
@@ -9,19 +9,27 @@ import {
   getProjects,
   getPublications,
   getSkills,
+  getTeaching,
+  isFunded,
   isPaper,
   pubTypeLabels,
 } from '../lib/data';
-import { escapeHtml, highlightAuthors, inline, period } from '../lib/format';
+import { escapeHtml, highlightAuthors, inline, period, toMonth } from '../lib/format';
 
-const [profile, career, achievements, projects, pubs, skills] = await Promise.all([
+const [profile, career, achievements, allProjects, pubs, skills, teaching] = await Promise.all([
   getProfile(),
   getCareer(),
   getAchievements(),
   getProjects(),
   getPublications(),
   getSkills(),
+  getTeaching(),
 ]);
+// 초안은 CV(PDF)에 넣지 않음 — 미리 보기에서도 CV는 공개될 모습 그대로
+const projects = allProjects.filter((p) => isFunded(p) && !p.draft);
+const internal = allProjects.filter((p) => !isFunded(p) && !p.draft);
+const { courses, talks: teachTalks } = teaching;
+const endMonth = (s: string) => (s === '현재' ? s : toMonth(s));
 
 const papers = pubs.filter(isPaper);
 const talks = pubs.filter((p) => !isPaper(p));
@@ -42,7 +50,7 @@ const siteUrl = Astro.site?.href.replace(/\/$/, '') ?? '';
 const fileName = `${profile.nameKo}_CV.pdf`;
 ---
 
-<BaseLayout title="CV" description={`${profile.nameKo} 이력서(CV) — 학력, 경력, 연구과제, 논문, 수상`}>
+<BaseLayout title="CV" description={`${profile.nameKo} 이력서(CV) — 학력, 경력, 연구과제, 논문, 수상, 강의`}>
   <div class="cv-actions">
     <a class="btn primary" href="/cv.pdf" download={fileName}>PDF 다운로드</a>
     <button type="button" class="btn" id="printBtn">인쇄</button>
@@ -119,6 +127,26 @@ const fileName = `${profile.nameKo}_CV.pdf`;
         </tbody>
       </table>
     </section>
+
+    {
+      internal.length > 0 && (
+        <section class="cv-section" id="internal">
+          <h2>자체 프로젝트 ({internal.length}건)</h2>
+          <ul class="cv-rows">
+            {internal.map((p) => (
+              <li>
+                <span class="when">{period(p.start, p.end, true)}</span>
+                <span class="what">
+                  <strong>{p.title}</strong>
+                  {p.agency && ` (${p.agency})`}
+                  {(p.role || p.summary) && <span class="note">{[p.role, p.summary].filter(Boolean).join(' — ')}</span>}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
 
     <section class="cv-section" id="publications">
       <h2>논문 ({papers.length}편)</h2>
@@ -206,17 +234,40 @@ const fileName = `${profile.nameKo}_CV.pdf`;
     }
 
     {
-      career.teaching.length > 0 && (
+      courses.length > 0 && (
         <section class="cv-section" id="teaching">
           <h2>강의</h2>
           <ul class="cv-rows">
-            {career.teaching.map((t) => (
+            {courses.map((t) => (
               <li>
-                <span class="when">{t.period}</span>
+                <span class="when">
+                  {toMonth(t.start)} – {endMonth(t.end)}
+                </span>
                 <span class="what">
                   <strong>{t.course}</strong>
                   {(t.level || t.term) && ` (${[t.level, t.term].filter(Boolean).join(', ')})`}
-                  {t.school && <span class="note">{t.school}</span>}
+                  {t.times && `, 누적 ${t.times}회`}
+                  <span class="note">{t.school}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      teachTalks.length > 0 && (
+        <section class="cv-section" id="talks-teaching">
+          <h2>특강·세미나·교육</h2>
+          <ul class="cv-rows">
+            {teachTalks.map((t) => (
+              <li>
+                <span class="when">{t.date}</span>
+                <span class="what">
+                  <strong>{t.title}</strong>
+                  {t.type && ` (${t.type})`}
+                  {(t.host || t.audience) && <span class="note">{[t.host, t.audience].filter(Boolean).join(' · ')}</span>}
                 </span>
               </li>
             ))}

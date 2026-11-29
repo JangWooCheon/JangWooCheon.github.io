@@ -1,11 +1,16 @@
 ---
+// 프로젝트 페이지 — 대표 프로젝트(상세 있음) → 자체 프로젝트 → 전체 참여 과제 표(분야 필터)
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import DraftNotice from '../../components/DraftNotice.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
-import { getExpertise, getFeaturedProjects, getProjects } from '../../lib/data';
+import { getExpertise, getFeaturedProjects, getProjects, isFunded } from '../../lib/data';
 import { period } from '../../lib/format';
 
-const [featured, projects, expertise] = await Promise.all([getFeaturedProjects(), getProjects(), getExpertise()]);
-const detailIds = new Set(featured.map((f) => f.project.id));
+const [featured, allProjects, expertise] = await Promise.all([getFeaturedProjects(), getProjects(), getExpertise()]);
+const projects = allProjects.filter(isFunded);
+const internal = allProjects.filter((p) => !isFunded(p));
+const featuredFunded = featured.filter((f) => isFunded(f.project));
+const detailById = new Map(featured.map((f) => [f.project.id, f.detail]));
 const areaTitle = new Map(expertise.map((e) => [e.id, e.short ?? e.title]));
 const filters = [
   { key: 'all', label: '전체', n: projects.length },
@@ -19,17 +24,49 @@ const filters = [
 
 <BaseLayout title="프로젝트" description={`연구과제 ${projects.length}건 — 대표 프로젝트와 분야별 전체 과제 목록`}>
   <h1 class="page-title">프로젝트</h1>
-  <p class="page-lead">연구과제 {projects.length}건에 참여했습니다. 대표 프로젝트를 누르면 상세 내용을 볼 수 있습니다.</p>
+  <p class="page-lead">
+    연구과제 {projects.length}건에 참여했습니다{internal.length > 0 && `. 자체 프로젝트 ${internal.length}건도 함께 정리했습니다`}. 대표 프로젝트를 누르면 상세 내용을 볼 수 있습니다.
+  </p>
 
   {
-    featured.length > 0 && (
+    featuredFunded.length > 0 && (
       <section class="section-block" id="featured">
         <h2 class="section-title">대표 프로젝트</h2>
         <div class="project-grid">
-          {featured.map(({ project, detail }) => (
+          {featuredFunded.map(({ project, detail }) => (
             <ProjectCard project={project} detail={detail} />
           ))}
         </div>
+      </section>
+    )
+  }
+
+  {
+    internal.length > 0 && (
+      <section class="section-block" id="internal">
+        <h2 class="section-title">
+          자체 프로젝트 <span class="count">{internal.length}건</span>
+        </h2>
+        <ul class="internal-list">
+          {internal.map((p) => {
+            const detail = detailById.get(p.id);
+            const summary = detail?.data.summary ?? p.summary;
+            return (
+              <li class="internal-item">
+                <p class="project-meta">
+                  {period(p.start, p.end, true)}
+                  {p.agency && ` · ${p.agency}`}
+                </p>
+                <h3 class="project-title">
+                  {detail ? <a href={`/projects/${p.id}/`}>{p.title}</a> : p.title}
+                  {p.draft && <DraftNotice inline />}
+                </h3>
+                {p.role && <p class="project-role">{p.role}</p>}
+                {summary && <p class="project-summary">{summary}</p>}
+              </li>
+            );
+          })}
+        </ul>
       </section>
     )
   }
@@ -59,7 +96,8 @@ const filters = [
             <tr data-areas={p.areas.join(' ')}>
               <td class="mono">{period(p.start, p.end, true)}</td>
               <td>
-                {detailIds.has(p.id) ? <a href={`/projects/${p.id}/`}>{p.title}</a> : p.title}
+                {detailById.has(p.id) ? <a href={`/projects/${p.id}/`}>{p.title}</a> : p.title}
+                {p.draft && <DraftNotice inline />}
                 <span class="cell-sub">
                   {p.role && <>역할: {p.role}</>}
                   {p.role && p.areas.length > 0 && ' · '}

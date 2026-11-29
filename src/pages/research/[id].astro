@@ -1,0 +1,156 @@
+---
+// 연구 주제 상세 — src/content/research/<id>/index.md 하나당 한 페이지
+// 순서: 기본 정보 → 핵심 수치 → 대표 이미지 → 방법 흐름도 → 본문 → 그림 → 관련 과제 → 관련 논문 → 링크
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DraftNotice from '../../components/DraftNotice.astro';
+import FigureList from '../../components/FigureList.astro';
+import MetricGrid from '../../components/MetricGrid.astro';
+import Pipeline from '../../components/Pipeline.astro';
+import PubItem from '../../components/PubItem.astro';
+import { getFeaturedProjects, getProfile, getPublications, getResearch, isPaper, researchStatusLabels } from '../../lib/data';
+import { period } from '../../lib/format';
+
+export async function getStaticPaths() {
+  const research = await getResearch();
+  return research.map((r) => ({ params: { id: r.entry.id }, props: r }));
+}
+
+const { entry, area, projects, papers } = Astro.props;
+const { Content } = await render(entry);
+const [profile, featured, allPubs] = await Promise.all([getProfile(), getFeaturedProjects(), getPublications()]);
+const detailIds = new Set(featured.map((f) => f.project.id));
+const d = entry.data;
+const paperList = papers.filter(isPaper);
+const talkList = papers.filter((p) => !isPaper(p));
+---
+
+<BaseLayout title={d.title} description={d.summary}>
+  <nav class="breadcrumb" aria-label="위치">
+    <a href="/research/">연구</a> › <a href={`/research/#${area.id}`}>{area.title}</a>
+  </nav>
+  {d.draft && <DraftNotice />}
+  <h1 class="page-title">{d.title}</h1>
+  <p class="detail-summary">{d.summary}</p>
+
+  <dl class="detail-meta">
+    <dt>기간</dt>
+    <dd class="mono">{d.period}</dd>
+    <dt>상태</dt>
+    <dd>{researchStatusLabels[d.status]}</dd>
+    {
+      d.role && (
+        <>
+          <dt>역할</dt>
+          <dd>{d.role}</dd>
+        </>
+      )
+    }
+    <dt>분야</dt>
+    <dd><a href={`/research/#${area.id}`}>{area.title}</a></dd>
+    {
+      d.keywords.length > 0 && (
+        <>
+          <dt>핵심어</dt>
+          <dd>{d.keywords.join(' · ')}</dd>
+        </>
+      )
+    }
+  </dl>
+
+  <MetricGrid metrics={d.metrics} pubs={allPubs} />
+
+  {
+    d.cover && (
+      <div class="detail-cover">
+        <Image src={d.cover} alt={`${d.title} 대표 이미지`} widths={[800, 1200]} sizes="(max-width: 860px) 100vw, 832px" />
+      </div>
+    )
+  }
+
+  <Pipeline steps={d.pipeline} />
+
+  <div class="prose">
+    <Content />
+  </div>
+
+  <FigureList figures={d.figures} />
+
+  {
+    projects.length > 0 && (
+      <section class="section-block detail-section">
+        <h2 class="section-title">
+          관련 과제 <span class="count">{projects.length}건</span>
+        </h2>
+        <ul class="related-projects">
+          {projects.map((p) => (
+            <li>
+              <span class="mono related-when">{period(p.start, p.end, true)}</span>
+              <span>
+                {detailIds.has(p.id) ? <a href={`/projects/${p.id}/`}>{p.title}</a> : p.title}
+                {(p.agency || p.role) && (
+                  <span class="cell-sub">{[p.agency, p.role && `역할: ${p.role}`].filter(Boolean).join(' · ')}</span>
+                )}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  {
+    paperList.length > 0 && (
+      <section class="section-block detail-section">
+        <h2 class="section-title">
+          관련 논문 <span class="count">{paperList.length}편</span>
+        </h2>
+        <ul class="pub-list">
+          {paperList.map((p) => (
+            <PubItem pub={p} authorNames={profile.authorNames} showType />
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  {
+    talkList.length > 0 && (
+      <section class="section-block detail-section">
+        <h2 class="section-title">
+          학술 발표 <span class="count">{talkList.length}건</span>
+        </h2>
+        <ul class="pub-list">
+          {talkList.map((p) => (
+            <PubItem pub={p} authorNames={profile.authorNames} showType />
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  {
+    d.links.length > 0 && (
+      <section class="section-block detail-section">
+        <h2 class="section-title">링크</h2>
+        <ul class="link-list">
+          {d.links.map((l) => (
+            <li>
+              <a href={l.url} target="_blank" rel="noopener">
+                {l.label} ↗
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <p class="no-print"><a href="/research/">← 전체 연구 보기</a></p>
+
+  <script>
+    import { setupCopyButtons } from '../../lib/copy';
+    setupCopyButtons();
+  </script>
+</BaseLayout>

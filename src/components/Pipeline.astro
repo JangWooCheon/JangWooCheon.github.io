@@ -1,0 +1,26 @@
+---
+// 방법 흐름도: 단계(title, detail)를 화살표로 이은 그림. 넓은 화면에서는 가로, 좁은 화면에서는 세로로 그려짐
+interface Props {
+  steps: { title: string; detail?: string }[];
+  /** 그림 아래 설명 */
+  caption?: string;
+}
+const { steps, caption = '방법 흐름' } = Astro.props;
+---
+
+{
+  steps.length > 0 && (
+    <figure class="pipeline" style={`--steps:${steps.length}`}>
+      <ol class="pipeline-steps">
+        {steps.map((s, i) => (
+          <li class="pipeline-step">
+            <span class="pipeline-num">{String(i + 1).padStart(2, '0')}</span>
+            <strong class="pipeline-title">{s.title}</strong>
+            {s.detail && <span class="pipeline-detail">{s.detail}</span>}
+          </li>
+        ))}
+      </ol>
+      <figcaption>{caption}</figcaption>
+    </figure>
+  )
+}

@@ -1,0 +1,32 @@
+---
+// 핵심 수치 (상세 페이지 위쪽의 큰 숫자). source가 있으면 숫자 아래에 출처 논문을 작게 표시
+import { shortCite, type Publication } from '../lib/data';
+
+interface Props {
+  metrics: { value: string; label: string; source?: string }[];
+  pubs: Publication[];
+}
+const { metrics, pubs } = Astro.props;
+const pubById = new Map(pubs.map((p) => [p.id, p]));
+---
+
+{
+  metrics.length > 0 && (
+    <ul class="metric-grid" aria-label="핵심 수치">
+      {metrics.map((m) => {
+        const src = m.source ? pubById.get(m.source) : undefined;
+        return (
+          <li>
+            <span class="metric-value">{m.value}</span>
+            <span class="metric-label">{m.label}</span>
+            {src && (
+              <span class="metric-source">
+                출처: {src.url ? <a href={src.url} target="_blank" rel="noopener">{shortCite(src)}</a> : shortCite(src)}
+              </span>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  )
+}

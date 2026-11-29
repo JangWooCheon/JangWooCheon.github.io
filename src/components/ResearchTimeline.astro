@@ -1,0 +1,66 @@
+---
+// 연도별 연구 흐름 그림 — 연구 주제마다 기간(period)을 가로 막대로 표시 (분야 순서대로)
+// period 예: "2016 – 2019", "2025 – 현재", "2026" (연도만 읽음)
+import { researchStatusLabels, type Research } from '../lib/data';
+
+interface Props {
+  research: Research[];
+}
+const { research } = Astro.props;
+const thisYear = new Date().getFullYear();
+
+const parse = (period: string) => {
+  const years = [...period.matchAll(/\d{4}/g)].map((m) => Number(m[0]));
+  if (!years.length) return undefined;
+  const start = years[0];
+  const end = /현재/.test(period) ? thisYear : (years[1] ?? start);
+  return { start, end: Math.max(start, end), ongoing: /현재/.test(period) };
+};
+
+const rows = research
+  .map((r) => ({ r, span: parse(r.entry.data.period) }))
+  .filter((x): x is { r: Research; span: NonNullable<ReturnType<typeof parse>> } => !!x.span);
+
+const first = rows.length ? Math.min(...rows.map((x) => x.span.start)) : thisYear;
+const last = rows.length ? Math.max(thisYear, ...rows.map((x) => x.span.end)) : thisYear;
+const years = Array.from({ length: last - first + 1 }, (_, i) => first + i);
+const col = (y: number) => y - first + 2; // 1열은 이름
+---
+
+{
+  rows.length > 1 && (
+    <figure class="timeline" aria-label="연도별 연구 흐름">
+      <div class="timeline-scroll">
+        <div class="timeline-grid" style={`--years:${years.length}`}>
+          <span class="timeline-corner" />
+          {years.map((y) => (
+            <span class="timeline-year" style={`grid-column:${col(y)}`}>
+              {y % 2 === 0 || y === first || y === last ? `'${String(y).slice(2)}` : ''}
+            </span>
+          ))}
+          {rows.map(({ r, span }, i) => (
+            <>
+              <a
+                class={`timeline-label${i > 0 && rows[i - 1].r.area.id !== r.area.id ? ' area-start' : ''}`}
+                href={`/research/${r.entry.id}/`}
+                style={`grid-row:${i + 2}`}
+              >
+                {r.entry.data.title}
+              </a>
+              <span
+                class={`timeline-bar status-${r.entry.data.status}${i > 0 && rows[i - 1].r.area.id !== r.area.id ? ' area-start' : ''}`}
+                style={`grid-row:${i + 2};grid-column:${col(span.start)} / ${col(span.end) + 1}`}
+                title={`${r.entry.data.period} · ${researchStatusLabels[r.entry.data.status]}`}
+              />
+            </>
+          ))}
+        </div>
+      </div>
+      <figcaption>
+        연도별 연구 흐름 — 막대: 연구 기간
+        <span class="timeline-key"><i class="key-published" />논문 발표</span>
+        <span class="timeline-key"><i class="key-other" />진행 중·과제 수행</span>
+      </figcaption>
+    </figure>
+  )
+}

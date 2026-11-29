@@ -1,9 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PubItem from '../components/PubItem.astro';
-import { getProfile, getPublications, pubTypeLabels, pubTypes, pubUnit } from '../lib/data';
+import { getProfile, getPublications, getResearch, pubTypeLabels, pubTypes, pubUnit } from '../lib/data';
 
-const [profile, pubs] = await Promise.all([getProfile(), getPublications()]);
+const [profile, pubs, research] = await Promise.all([getProfile(), getPublications(), getResearch()]);
+// 논문 → 연구 주제 (공개된 주제만, 여러 주제에 걸치면 먼저 나오는 주제)
+const topicOf = new Map<string, { id: string; title: string }>();
+for (const r of research)
+  if (!r.entry.data.draft)
+    for (const p of r.papers) if (!topicOf.has(p.id)) topicOf.set(p.id, { id: r.entry.id, title: r.entry.data.title });
 // 학술지 → 국제학술대회 → 국내학술대회 → 학술 발표(초록) 순으로 묶음 (각 묶음 안에서는 최신순)
 const groups = pubTypes
   .map((type) => ({ type, label: pubTypeLabels[type], items: pubs.filter((p) => p.type === type) }))
@@ -42,7 +47,7 @@ const summary = groups.map((g) => `${g.label} ${g.items.length}${pubUnit(g.type)
         </h2>
         <ul class="pub-list">
           {g.items.map((p) => (
-            <PubItem pub={p} authorNames={profile.authorNames} />
+            <PubItem pub={p} authorNames={profile.authorNames} topic={topicOf.get(p.id)} />
           ))}
         </ul>
       </section>

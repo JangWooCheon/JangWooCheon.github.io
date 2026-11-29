@@ -1,0 +1,26 @@
+---
+// 그림 목록: 번호(그림 1, 그림 2 …)와 설명, 출처를 붙여서 표시. 그림은 어두운 화면에서도 흰 바탕 위에 보임
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  figures: { src: ImageMetadata; caption: string; credit?: string }[];
+}
+const { figures } = Astro.props;
+---
+
+{
+  figures.length > 0 && (
+    <div class="figure-list">
+      {figures.map((f, i) => (
+        <figure class="figure">
+          <Image src={f.src} alt={f.caption} widths={[640, 1000, 1400]} sizes="(max-width: 860px) 100vw, 832px" />
+          <figcaption>
+            <strong>그림 {i + 1}.</strong> {f.caption}
+            {f.credit && <span class="figure-credit">출처: {f.credit}</span>}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  )
+}
