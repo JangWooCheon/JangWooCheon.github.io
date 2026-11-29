@@ -1,6 +1,6 @@
-# 핵심 역량 — 소개 페이지의 "핵심 역량" 카드이자, 프로젝트 페이지의 분야 필터입니다.
+# 핵심 역량(= 분야) — 소개 페이지의 "핵심 역량", 연구 페이지의 분야 묶음, 프로젝트 페이지의 분야 필터에 쓰입니다.
 #
-# id          : 고유 키. projects.yaml 각 과제의 areas 항목에 이 키를 적으면 분야별로 묶입니다.
+# id          : 고유 키. projects.yaml 과제의 areas, 연구 주제(src/content/research)의 area에 이 키를 적습니다.
 # title       : 역량 이름 (한글)
 # short       : 짧은 이름 — 프로젝트 페이지 필터 버튼과 과제 표에 표시
 # en          : 영어 이름 (작게 표시)
@@ -52,6 +52,7 @@
     - 다시점 스테레오 (Multi-View Stereo)
     - 스테레오 비전 (Stereo Vision)
     - 디지털트윈 (Digital Twin)
+    - 3D 가우시안 스플래팅 (3DGS)
 
 - id: positioning
   title: 다중센서 융합 측위·자율주행

@@ -1,0 +1,150 @@
+---
+// 강의 페이지 — 정규 강의, 특강·세미나·교육, 강의·교육 가능 주제 (src/data/teaching.yaml)
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getProfile, getTeaching } from '../lib/data';
+import { inline, toMonth } from '../lib/format';
+
+const [profile, teaching] = await Promise.all([getProfile(), getTeaching()]);
+const { courses, talks, offerings } = teaching;
+
+const firstYear = courses.length ? Math.min(...courses.map((c) => Number(c.start.slice(0, 4)))) : undefined;
+const gradN = courses.filter((c) => c.level?.includes('대학원')).length;
+const schools = [...new Set(courses.map((c) => c.school.split(' ')[0]))];
+
+const stats = [
+  {
+    n: courses.length,
+    unit: '과목',
+    label: '정규 강의',
+    sub: [gradN && `대학원 ${gradN}`, courses.length - gradN && `학부 ${courses.length - gradN}`].filter(Boolean).join(' · '),
+  },
+  firstYear && {
+    n: new Date().getFullYear() - firstYear + 1,
+    unit: '년째',
+    label: '강의 경력',
+    sub: `${firstYear}년부터 ${schools.join(' · ')}`,
+  },
+  talks.length > 0 && { n: talks.length, unit: '회', label: '특강·세미나·교육', sub: '' },
+].filter((s): s is { n: number; unit: string; label: string; sub: string } => !!s);
+
+const coursePeriod = (c: (typeof courses)[number]) => `${toMonth(c.start)} – ${c.end === '현재' ? '현재' : toMonth(c.end)}`;
+---
+
+<BaseLayout title="강의" description={`${profile.nameKo}의 강의 — 서울시립대학교 정규 강의 ${courses.length}과목과 특강·교육 이력`}>
+  <h1 class="page-title">강의</h1>
+  <p class="page-lead">대학 정규 강의와 특강·교육 이력입니다. 강의·교육 문의는 <a href={`mailto:${profile.email}`}>이메일</a>로 주세요.</p>
+
+  {
+    stats.length > 0 && (
+      <ul class="stat-grid compact" aria-label="강의 요약">
+        {stats.map((s) => (
+          <li>
+            <span class="stat-card">
+              <span class="stat-num">
+                {s.n}
+                <small>{s.unit}</small>
+              </span>
+              <span class="stat-label">{s.label}</span>
+              {s.sub && <span class="stat-sub">{s.sub}</span>}
+            </span>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  {
+    courses.length > 0 && (
+  <section class="section-block" id="courses">
+    <h2 class="section-title">정규 강의 <span class="count">{courses.length}과목</span></h2>
+    <ul class="course-list">
+      {
+        courses.map((c) => (
+          <li class="course-item">
+            <div class="course-when">
+              <span class="mono">{coursePeriod(c)}</span>
+              {c.term && <span class="course-term">{c.term}</span>}
+            </div>
+            <div class="course-body">
+              <h3 class="course-title">
+                {c.url ? (
+                  <a href={c.url} target="_blank" rel="noopener">
+                    {c.course}
+                  </a>
+                ) : (
+                  c.course
+                )}
+                {c.level && <span class="badge">{c.level}</span>}
+                {c.times && <span class="course-times">누적 {c.times}회</span>}
+              </h3>
+              <p class="course-school">{c.school}</p>
+              {c.description && <p class="course-desc" set:html={inline(c.description)} />}
+              {c.topics.length > 0 && <p class="course-topics">{c.topics.join(' · ')}</p>}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+    )
+  }
+
+  {
+    talks.length > 0 && (
+      <section class="section-block" id="talks">
+        <h2 class="section-title">
+          특강·세미나·교육 <span class="count">{talks.length}회</span>
+        </h2>
+        <table class="data-table stack">
+          <thead>
+            <tr>
+              <th style="width:110px">날짜</th>
+              <th>제목</th>
+              <th style="width:200px">주최·대상</th>
+            </tr>
+          </thead>
+          <tbody>
+            {talks.map((t) => (
+              <tr>
+                <td class="mono">{t.date}</td>
+                <td>
+                  {t.url ? (
+                    <a href={t.url} target="_blank" rel="noopener">
+                      {t.title}
+                    </a>
+                  ) : (
+                    t.title
+                  )}
+                  {t.type && <span class="cell-sub">{t.type}</span>}
+                </td>
+                <td>
+                  {t.host ?? '—'}
+                  {t.audience && <span class="cell-sub">{t.audience}</span>}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+    )
+  }
+
+  {
+    offerings.length > 0 && (
+      <section class="section-block" id="offerings">
+        <h2 class="section-title">강의·교육 가능 주제</h2>
+        <ul class="collab-list">
+          {offerings.map((o) => (
+            <li>
+              <strong>{o.title}</strong>
+              {o.description && <span>{o.description}</span>}
+            </li>
+          ))}
+        </ul>
+        <a class="btn primary collab-btn" href={`mailto:${profile.email}`}>
+          강의·교육 문의하기
+        </a>
+      </section>
+    )
+  }
+</BaseLayout>

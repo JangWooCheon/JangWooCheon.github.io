@@ -1,6 +1,7 @@
 ---
 // 대표 프로젝트 한 건 (클릭하면 상세 페이지로 이동)
 import { Image } from 'astro:assets';
+import DraftNotice from './DraftNotice.astro';
 import type { Project, ProjectDetail } from '../lib/data';
 import { period } from '../lib/format';
 
@@ -9,7 +10,7 @@ interface Props {
   detail: ProjectDetail;
 }
 const { project, detail } = Astro.props;
-const { cover, summary, tags } = detail.data;
+const { cover, summary, tags, draft } = detail.data;
 ---
 
 <a href={`/projects/${project.id}/`} class="project-card">
@@ -23,7 +24,7 @@ const { cover, summary, tags } = detail.data;
   <p class="project-meta">
     {period(project.start, project.end, true)}{project.agency && ` · ${project.agency}`}
   </p>
-  <h3 class="project-title">{detail.data.title ?? project.title}</h3>
+  <h3 class="project-title">{detail.data.title ?? project.title}{draft && <> <DraftNotice inline /></>}</h3>
   {project.role && <p class="project-role">{project.role}</p>}
   <p class="project-summary">{summary}</p>
   {tags.length > 0 && <p class="project-tags">{tags.join(' · ')}</p>}

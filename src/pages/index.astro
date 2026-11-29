@@ -11,27 +11,35 @@ import {
   getProfile,
   getProjects,
   getPublications,
+  getResearch,
+  getTeaching,
+  isFunded,
   isPaper,
 } from '../lib/data';
 import { inline } from '../lib/format';
 
-const [profile, career, achievements, news, expertise, projects, pubs, featured] = await Promise.all([
-  getProfile(),
-  getCareer(),
-  getAchievements(),
-  getNews(),
-  getExpertise(),
-  getProjects(),
-  getPublications(),
-  getFeaturedProjects(),
-]);
+const [profile, career, achievements, news, expertise, allProjects, pubs, allFeatured, research, teaching] =
+  await Promise.all([
+    getProfile(),
+    getCareer(),
+    getAchievements(),
+    getNews(),
+    getExpertise(),
+    getProjects(),
+    getPublications(),
+    getFeaturedProjects(),
+    getResearch(),
+    getTeaching(),
+  ]);
+// 실적 숫자·과제 수는 외부 발주 연구과제만 셈 (자체 프로젝트 제외)
+const projects = allProjects.filter(isFunded);
+const featured = allFeatured.filter((f) => isFunded(f.project));
+const courses = teaching.courses;
+const teachFrom = courses.length ? Math.min(...courses.map((c) => Number(c.start.slice(0, 4)))) : undefined;
 
 const unique = (xs: string[]) => [...new Set(xs.filter(Boolean))];
 const pubCount = (t: string) => pubs.filter((p) => p.type === t).length;
 
-// 발주기관별 과제 수 (많은 순)
-const agencyCounts = [...projects.reduce((m, p) => (p.agency ? m.set(p.agency, (m.get(p.agency) ?? 0) + 1) : m), new Map<string, number>())]
-  .sort((a, b) => b[1] - a[1]);
 const firstYear = Math.min(...projects.map((p) => Number(p.start.slice(0, 4))));
 
 // 실적 숫자 (0건인 항목은 숨김). 수상·공인 검증은 CV에만 표시
@@ -44,18 +52,18 @@ const stats = [
     href: '/projects/#all',
   },
   {
-    n: agencyCounts.length,
-    unit: '곳',
-    label: '발주기관',
-    sub: `${agencyCounts.slice(0, 2).map(([a]) => a).join(' · ')} 등`,
-    href: '/projects/#all',
-  },
-  {
     n: pubs.filter(isPaper).length,
     unit: '편',
     label: '논문',
     sub: `학술지 ${pubCount('journal')} · 국제학술대회 ${pubCount('intl')}`,
     href: '/publications/',
+  },
+  {
+    n: courses.length,
+    unit: '과목',
+    label: '정규 강의',
+    sub: teachFrom ? `${teachFrom}년부터 ${[...new Set(courses.map((c) => c.school.split(' ')[0]))].join(' · ')}` : '',
+    href: '/teaching/',
   },
   {
     n: achievements.patents.length,
@@ -67,6 +75,11 @@ const stats = [
 ].filter((s) => s.n > 0);
 
 const areaCount = (id: string) => projects.filter((p) => p.areas.includes(id)).length;
+const topicCount = (id: string) => research.filter((r) => r.area.id === id).length;
+const areaLinkText = (id: string) =>
+  [topicCount(id) > 0 && `연구 주제 ${topicCount(id)}개`, areaCount(id) > 0 && `과제 ${areaCount(id)}건`]
+    .filter(Boolean)
+    .join(' · ');
 
 // 주소를 넣은 링크만 표시
 const linkLabels = { scholar: 'Google Scholar', orcid: 'ORCID', github: 'GitHub', linkedin: 'LinkedIn' } as const;
@@ -161,9 +174,9 @@ const jsonLd = {
               <div>
                 <h3>{e.title}</h3>
                 {e.en && <p class="expertise-en">{e.en}</p>}
-                {areaCount(e.id) > 0 && (
-                  <a class="expertise-link" href={`/projects/?area=${e.id}#all`}>
-                    관련 과제 {areaCount(e.id)}건 →
+                {areaLinkText(e.id) && (
+                  <a class="expertise-link" href={topicCount(e.id) > 0 ? `/research/#${e.id}` : `/projects/?area=${e.id}#all`}>
+                    {areaLinkText(e.id)} →
                   </a>
                 )}
               </div>

@@ -1,0 +1,92 @@
+---
+// 연구 페이지 — 분야(핵심 역량)별 연구 주제. 논문으로 발표한 연구, 진행 중인 연구, 과제 안에서 수행한 연구를 함께 보여 줌
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DraftNotice from '../../components/DraftNotice.astro';
+import ResearchTimeline from '../../components/ResearchTimeline.astro';
+import { getExpertise, getProjects, getResearch, isFunded, isPaper, researchStatusLabels } from '../../lib/data';
+
+const [expertise, research, projects] = await Promise.all([getExpertise(), getResearch(), getProjects()]);
+
+const groups = expertise
+  .map((area) => ({
+    area,
+    topics: research.filter((r) => r.area.id === area.id),
+    projectCount: projects.filter((p) => isFunded(p) && p.areas.includes(area.id)).length,
+  }))
+  .filter((g) => g.topics.length > 0 || g.projectCount > 0);
+
+const statusCount = (s: keyof typeof researchStatusLabels) => research.filter((r) => r.entry.data.status === s).length;
+const summary = (Object.keys(researchStatusLabels) as (keyof typeof researchStatusLabels)[])
+  .map((s) => ({ label: researchStatusLabels[s], n: statusCount(s) }))
+  .filter((s) => s.n > 0);
+---
+
+<BaseLayout title="연구" description={`연구 주제 ${research.length}개 — 분야별 문제, 방법, 결과와 관련 과제·논문`}>
+  <h1 class="page-title">연구</h1>
+  <p class="page-lead">
+    과제를 수행하며 다룬 기술 문제를 연구 주제별로 정리했습니다. 논문으로 발표한 연구뿐 아니라 진행 중인 연구와 과제 안에서 수행한 연구도 함께 싣습니다.
+  </p>
+
+  {
+    research.length > 0 && (
+      <p class="research-summary">
+        연구 주제 <strong>{research.length}</strong>개
+        {summary.map((s) => (
+          <span>
+            {s.label} {s.n}
+          </span>
+        ))}
+      </p>
+    )
+  }
+
+  <ResearchTimeline research={research} />
+
+  <nav class="area-index no-print" aria-label="분야 바로가기">
+    {groups.map((g) => <a href={`#${g.area.id}`}>{g.area.short ?? g.area.title}</a>)}
+  </nav>
+
+  {
+    groups.map(({ area, topics, projectCount }) => (
+      <section class="section-block" id={area.id}>
+        <h2 class="section-title">
+          {area.title}
+          {projectCount > 0 && (
+            <a class="section-more" href={`/projects/?area=${area.id}#all`}>
+              관련 과제 {projectCount}건 →
+            </a>
+          )}
+        </h2>
+        <p class="area-desc">{area.description}</p>
+        {topics.length > 0 ? (
+          <ul class="topic-list">
+            {topics.map((r) => {
+              const d = r.entry.data;
+              const paperN = r.papers.filter(isPaper).length;
+              return (
+                <li class="topic-item">
+                  <div class="topic-head">
+                    <a class="topic-title" href={`/research/${r.entry.id}/`}>
+                      {d.title}
+                    </a>
+                    <span class={`badge status-${d.status}`}>{researchStatusLabels[d.status]}</span>
+                    {d.draft && <DraftNotice inline />}
+                  </div>
+                  <p class="topic-meta">
+                    {d.period}
+                    {d.role && ` · ${d.role}`}
+                    {paperN > 0 && ` · 논문 ${paperN}편`}
+                    {r.projects.length > 0 && ` · 과제 ${r.projects.length}건`}
+                  </p>
+                  <p class="topic-summary">{d.summary}</p>
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <p class="empty-note">이 분야의 연구 주제 정리를 준비하고 있습니다.</p>
+        )}
+      </section>
+    ))
+  }
+</BaseLayout>

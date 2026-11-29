@@ -899,6 +899,467 @@ img {
   border-radius: 3px;
 }
 
+/* 상세 페이지 공통 (프로젝트·연구) */
+.detail-summary {
+  font-size: 1.02rem;
+  color: var(--text-2);
+}
+
+.detail-section {
+  margin-top: 40px;
+}
+
+.metric-source {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.74rem;
+  color: var(--text-3);
+}
+
+.metric-source a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 2px;
+}
+
+/* 방법 흐름도: 번호가 붙은 단계 상자를 화살표로 연결 */
+.pipeline {
+  margin: 28px 0 8px;
+}
+
+.pipeline-steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(var(--steps, 4), minmax(0, 1fr));
+  gap: 26px;
+}
+
+.pipeline-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 14px 14px;
+  border: 1px solid var(--rule);
+  border-top: 2px solid var(--accent);
+  background: var(--bg);
+}
+
+.pipeline-step + .pipeline-step::before {
+  content: '→';
+  position: absolute;
+  left: -21px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-3);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.pipeline-num {
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.pipeline-title {
+  margin-top: 2px;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.pipeline-detail {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+
+.pipeline figcaption,
+.figure figcaption {
+  margin-top: 10px;
+  font-size: 0.82rem;
+  color: var(--text-3);
+  text-align: center;
+}
+
+/* 그림: 어두운 화면에서도 흰 바탕 위에 (논문 그림·도면이 그대로 보이게) */
+.figure-list {
+  margin-top: 28px;
+  display: grid;
+  gap: 28px;
+}
+
+.figure img {
+  display: block;
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid var(--rule);
+}
+
+.figure figcaption {
+  text-align: left;
+  color: var(--text-2);
+}
+
+.figure figcaption strong {
+  color: var(--text);
+}
+
+.figure-credit {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--text-3);
+}
+
+/* 초안 표시 (미리 보기 전용) */
+.draft-notice {
+  margin: 8px 0 18px;
+  padding: 8px 12px;
+  font-size: 0.86rem;
+  color: var(--text-2);
+  border-left: 3px solid var(--award);
+  background: color-mix(in srgb, var(--award) 8%, transparent);
+}
+
+.draft-notice strong {
+  color: var(--award);
+  margin-right: 6px;
+}
+
+.badge.draft {
+  color: var(--award);
+  border-color: color-mix(in srgb, var(--award) 45%, transparent);
+  margin-left: 6px;
+  vertical-align: 2px;
+}
+
+/* 링크 목록 (상세 페이지 아래) */
+.link-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  font-size: 0.92rem;
+}
+
+/* =========================================================
+   연구 페이지
+   ========================================================= */
+.research-summary {
+  margin: -18px 0 14px;
+  font-size: 0.9rem;
+  color: var(--text-2);
+}
+
+.research-summary strong {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  color: var(--accent);
+}
+
+.research-summary span::before {
+  content: '·';
+  margin: 0 8px;
+  color: var(--text-3);
+}
+
+/* 연도별 연구 흐름 그림 */
+.timeline {
+  margin: 10px 0 26px;
+}
+
+.timeline-scroll {
+  overflow-x: auto;
+}
+
+.timeline-grid {
+  display: grid;
+  grid-template-columns: minmax(190px, 260px) repeat(var(--years), minmax(26px, 1fr));
+  align-items: center;
+  row-gap: 7px;
+  min-width: 560px;
+  padding: 10px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.timeline-corner {
+  grid-row: 1;
+  grid-column: 1;
+}
+
+.timeline-year {
+  grid-row: 1;
+  font-size: 0.72rem;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+  padding-left: 3px;
+}
+
+.timeline-label {
+  grid-column: 1;
+  padding-right: 14px;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.timeline-label:hover {
+  color: var(--accent);
+}
+
+.timeline-bar {
+  height: 10px;
+  margin: 0 2px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.timeline-label.area-start,
+.timeline-bar.area-start {
+  margin-top: 9px;
+}
+
+.timeline-bar.status-ongoing,
+.timeline-bar.status-project {
+  background: transparent;
+  border: 1.5px solid var(--accent);
+}
+
+.timeline figcaption {
+  margin-top: 8px;
+  font-size: 0.78rem;
+  color: var(--text-3);
+}
+
+.timeline-key {
+  margin-left: 14px;
+  white-space: nowrap;
+}
+
+.timeline-key i {
+  display: inline-block;
+  width: 16px;
+  height: 8px;
+  margin-right: 5px;
+  border-radius: 2px;
+  vertical-align: 0;
+}
+
+.timeline-key .key-published {
+  background: var(--accent);
+}
+
+.timeline-key .key-other {
+  border: 1.5px solid var(--accent);
+}
+
+.area-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  padding: 10px 0;
+  margin-bottom: 40px;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.88rem;
+}
+
+.area-index a {
+  color: var(--text-2);
+}
+
+.area-index a:hover {
+  color: var(--accent);
+}
+
+.area-desc {
+  margin: -6px 0 6px;
+  font-size: 0.9rem;
+  color: var(--text-3);
+}
+
+.topic-list {
+  list-style: none;
+}
+
+.topic-item {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.topic-item:last-child {
+  border-bottom: none;
+}
+
+.topic-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+
+.topic-title {
+  font-size: 1.04rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.topic-head .badge.draft {
+  margin-left: 0;
+}
+
+.badge.status-ongoing {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.badge.status-project {
+  color: var(--text-3);
+}
+
+.topic-meta {
+  margin-top: 2px;
+  font-size: 0.8rem;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.topic-summary {
+  margin-top: 4px;
+  font-size: 0.92rem;
+  color: var(--text-2);
+}
+
+.detail-section .topic-item .badge {
+  margin-left: 8px;
+  vertical-align: 2px;
+}
+
+.related-projects {
+  list-style: none;
+  font-size: 0.92rem;
+}
+
+.related-projects li {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.related-projects li:last-child {
+  border-bottom: none;
+}
+
+.related-when {
+  font-size: 0.84rem;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+.related-projects .cell-sub {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-3);
+  margin-top: 2px;
+}
+
+/* 자체 프로젝트 */
+.internal-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 32px;
+}
+
+.internal-item {
+  padding: 14px 0 16px;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* =========================================================
+   강의 페이지
+   ========================================================= */
+.stat-grid.compact {
+  margin: 0 0 44px;
+}
+
+span.stat-card:hover .stat-label {
+  color: inherit;
+}
+
+.course-list {
+  list-style: none;
+}
+
+.course-item {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.course-item:last-child {
+  border-bottom: none;
+}
+
+.course-when {
+  font-size: 0.84rem;
+  color: var(--text-3);
+  padding-top: 3px;
+}
+
+.course-term {
+  display: block;
+}
+
+.course-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  font-size: 1.04rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.course-title .badge {
+  font-weight: 600;
+}
+
+.course-times {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.course-school {
+  font-size: 0.86rem;
+  color: var(--text-3);
+}
+
+.course-desc {
+  margin-top: 4px;
+  font-size: 0.92rem;
+  color: var(--text-2);
+}
+
+.course-topics {
+  margin-top: 4px;
+  font-size: 0.88rem;
+  color: var(--text-2);
+}
+
 /* =========================================================
    논문
    ========================================================= */
@@ -981,6 +1442,17 @@ img {
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, var(--accent) 60%, transparent);
   text-underline-offset: 3px;
+}
+
+.pub-topic {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.78rem;
+  color: var(--text-3);
+}
+
+.pub-topic:hover {
+  color: var(--accent);
 }
 
 .pub-actions {
@@ -1236,6 +1708,56 @@ img {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
   }
+
+  /* 흐름도: 세로로, 화살표는 아래 방향 */
+  .pipeline-steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .pipeline-step + .pipeline-step::before {
+    content: '↓';
+    left: 50%;
+    top: -20px;
+    transform: translateX(-50%);
+  }
+
+  .internal-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .course-item,
+  .related-projects li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .course-term {
+    display: inline;
+    margin-left: 8px;
+  }
+
+  /* 연구 흐름 그림: 가로 스크롤 없이 한 화면에 (이름 칸을 좁게) */
+  .timeline-grid {
+    grid-template-columns: 118px repeat(var(--years), minmax(0, 1fr));
+    min-width: 0;
+    row-gap: 6px;
+  }
+
+  .timeline-label {
+    font-size: 0.7rem;
+    padding-right: 8px;
+  }
+
+  .timeline-year {
+    font-size: 0.64rem;
+    padding-left: 0;
+  }
+
+  .timeline-bar {
+    height: 8px;
+    margin: 0 1px;
+  }
 }
 
 @media screen and (max-width: 640px) {
@@ -1261,6 +1783,21 @@ img {
 
   .stat-num {
     font-size: 1.75rem;
+  }
+
+  /* 핵심 수치: 2칸씩, 줄 첫 칸은 왼쪽 선 없이 */
+  .metric-grid li {
+    flex: 1 1 50%;
+    padding: 4px 14px 14px;
+  }
+
+  .metric-grid li:nth-child(odd) {
+    border-left: none;
+    padding-left: 0;
+  }
+
+  .metric-value {
+    font-size: 1.5rem;
   }
 
   .news-item,
@@ -1339,8 +1876,19 @@ img {
   .cv-actions,
   .profile-actions,
   .detail-hint,
+  .draft-notice,
+  .section-more,
+  .expertise-link,
+  .pub-topic,
   .no-print {
     display: none !important;
+  }
+
+  .pipeline,
+  .figure,
+  .topic-item,
+  .course-item {
+    break-inside: avoid;
   }
 
   .page {
